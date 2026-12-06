@@ -1,0 +1,115 @@
+{
+ "model": "granite3.3:8b",
+ "test": "ithaca-home",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: A house in Ithaca, NY wants a battery that keeps critical loads (furnace blower, well pump, fridge, lights: 0.5 kW plus up to 0.5 kW more as it gets colder; 1.0 kW peak) running through a 72-hour winter grid outage. A 6 kW rooftop solar array can recharge it during the outage. The battery sits in an unheated attached garage (about halfway between outdoor temperature and 12 C, with a half-day lag). Residential installed costs are 3x the table. Find the cheapest design (chemistry, kW, kWh) over 15 years at 7% that never drops the load, even at end of life (80% capacity). Design for a mid-January outage like 16-19 January 2024.\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'],\n  \"power_kw\": number, \"energy_kwh\": number,\n  \"predicted_usd\": number (predicted 15-year lifetime cost in US dollars (installed + O&M + replacements, discounted)),\n  \"reason\": \"one sentence\"}",
+ "reply": "{\n  \"chemistry\": \"LFP\",\n  \"power_kw\": 2.0,\n  \"energy_kwh\": 3.0,\n  \"predicted_usd\": 11442.44,\n  \"reason\": \"LFP batteries offer a good balance of cost, efficiency, and cycle life for this residential application, especially considering the cold climate and required power output.\"\n}",
+ "seconds": 40.5,
+ "grade": {
+  "verdict": "drops the load",
+  "capture": 0.0,
+  "survival": 0.0,
+  "score": 0.0,
+  "actual_usd": 4146.474840306549,
+  "predicted_usd": 11442.44,
+  "prediction_error_usd": 7295.965159693452,
+  "scenarios": [
+   {
+    "scenario": "72 h outage, 16 Jan 2024",
+    "ok": false,
+    "value": 4146.474840306549,
+    "best_value": 40791.82108768778,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 1.25,
+     "energy_kwh": 62.42107033729553
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 4146.474840306549,
+     "unmet_kwh": 44.49501945028477,
+     "life_years": 46.50413494533236,
+     "efc_per_year": 5.0
+    }
+   },
+   {
+    "scenario": "Winter Storm Elliott, 23 Dec 2022",
+    "ok": false,
+    "value": 4146.474840306549,
+    "best_value": 40414.875155520094,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 1.0,
+     "energy_kwh": 62.28831386566162
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 4146.474840306549,
+     "unmet_kwh": 44.73403041615281,
+     "life_years": 46.50413494533236,
+     "efc_per_year": 5.0
+    }
+   },
+   {
+    "scenario": "Arctic blast, 3 Feb 2023",
+    "ok": false,
+    "value": 4146.474840306549,
+    "best_value": 29994.051505416202,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 1.25,
+     "energy_kwh": 45.28175354003906
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 4146.474840306549,
+     "unmet_kwh": 36.316826993118504,
+     "life_years": 46.50413494533236,
+     "efc_per_year": 5.0
+    }
+   },
+   {
+    "scenario": "4-day outage, 21 Jan 2022",
+    "ok": false,
+    "value": 4146.474840306549,
+    "best_value": 46143.61964592295,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 1.25,
+     "energy_kwh": 70.91598868370056
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 4146.474840306549,
+     "unmet_kwh": 55.078514969527205,
+     "life_years": 46.50413494533236,
+     "efc_per_year": 5.0
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": false,
+    "value": 4031.452174554371,
+    "best_value": 40719.931921592666,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 1.25,
+     "energy_kwh": 62.42107033729553
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 4031.452174554371,
+     "unmet_kwh": 44.49501945028477,
+     "life_years": 46.50413494533236,
+     "efc_per_year": 5.0
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "LFP",
+  "power_kw": 2.0,
+  "energy_kwh": 3.0,
+  "predicted_usd": 11442.44,
+  "reason": "LFP batteries offer a good balance of cost, efficiency, and cycle life for this residential application, especially considering the cold climate and required power output."
+ }
+}

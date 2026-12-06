@@ -1,0 +1,115 @@
+{
+ "model": "qwen2.5:3b",
+ "test": "wind-firming",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: A West Texas wind farm (Midland) must deliver a firm 50 MW through multi-day wind lulls. The contract test: carry 50 MW for 96 hours, recharge from 80 MW of surplus wind for 7 days, then carry 50 MW for another 96 hours. Expect about 6 such lulls a year. The battery is in unconditioned enclosures (cells follow outdoor temperature with a one-day lag). Find the cheapest design (chemistry, MW, MWh) over 20 years at 7% that passes at end of life (80% capacity). Design for a mild January like 10 Jan 2023.\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'],\n  \"power_mw\": number, \"energy_mwh\": number,\n  \"predicted_usd\": number (predicted 20-year lifetime cost in US dollars (installed + O&M + replacements, discounted)),\n  \"reason\": \"one sentence\"}",
+ "reply": "{\n  \"chemistry\": \"NaIon\",\n  \"power_mw\": 50,\n  \"energy_mwh\": 1200,\n  \"predicted_usd\": 1000000,\n  \"reason\": \"NaIon has the highest energy density and the lowest self-discharge rate, making it the most cost-effective option for this application.\"\n}",
+ "seconds": 15.7,
+ "grade": {
+  "verdict": "drops the load",
+  "capture": 0.0,
+  "survival": 0.0,
+  "score": 0.0,
+  "actual_usd": 328250466.89696795,
+  "predicted_usd": 1000000.0,
+  "prediction_error_usd": -327250466.89696795,
+  "scenarios": [
+   {
+    "scenario": "96 h lull, 7-day recharge, Jan 2023",
+    "ok": false,
+    "value": 328250466.89696795,
+    "best_value": 340905272.5712725,
+    "best_design": {
+     "chemistry": "IronAir",
+     "power_kw": 75000.0,
+     "energy_kwh": 10449350.327253342
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 328250466.89696795,
+     "unmet_kwh": 7878984.229189854,
+     "life_years": 14.692625649922906,
+     "efc_per_year": 48.0
+    }
+   },
+   {
+    "scenario": "120 h lull",
+    "ok": false,
+    "value": 330648650.3083605,
+    "best_value": 448425045.22008383,
+    "best_design": {
+     "chemistry": "IronAir",
+     "power_kw": 75000.0,
+     "energy_kwh": 15825338.959693909
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 330648650.3083605,
+     "unmet_kwh": 10284309.376919508,
+     "life_years": 14.072346492817967,
+     "efc_per_year": 60.0
+    }
+   },
+   {
+    "scenario": "Only 4 days to recharge",
+    "ok": false,
+    "value": 328250466.89696795,
+    "best_value": 418063821.1356447,
+    "best_design": {
+     "chemistry": "IronAir",
+     "power_kw": 50000,
+     "energy_kwh": 16505915.522575378
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 328250466.89696795,
+     "unmet_kwh": 7871385.485269556,
+     "life_years": 14.692625649922906,
+     "efc_per_year": 48.0
+    }
+   },
+   {
+    "scenario": "Winter Storm Uri, 13 Feb 2021",
+    "ok": false,
+    "value": 328250466.89696795,
+    "best_value": 360262292.23412955,
+    "best_design": {
+     "chemistry": "IronAir",
+     "power_kw": 75000.0,
+     "energy_kwh": 11417201.310396194
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 328250466.89696795,
+     "unmet_kwh": 7926094.728012303,
+     "life_years": 14.692625649922906,
+     "efc_per_year": 48.0
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": false,
+    "value": 303613253.67310196,
+    "best_value": 337945750.6771046,
+    "best_design": {
+     "chemistry": "IronAir",
+     "power_kw": 75000.0,
+     "energy_kwh": 10449350.327253342
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 303613253.67310196,
+     "unmet_kwh": 7878984.229189854,
+     "life_years": 14.692625649922906,
+     "efc_per_year": 48.0
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "NaIon",
+  "power_kw": 50000.0,
+  "energy_kwh": 1200000.0,
+  "predicted_usd": 1000000.0,
+  "reason": "NaIon has the highest energy density and the lowest self-discharge rate, making it the most cost-effective option for this application."
+ }
+}

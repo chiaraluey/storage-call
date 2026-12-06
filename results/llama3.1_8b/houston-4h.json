@@ -1,0 +1,157 @@
+{
+ "model": "llama3.1:8b",
+ "test": "houston-4h",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: You are developing a 100 MW grid battery at the ERCOT Houston hub. It earns money only by buying and selling energy in the day-ahead market (perfect-foresight dispatch is computed for you). Choose the chemistry and the energy capacity (MWh) that maximize 20-year NPV at a 7% discount rate, or choose \"none\" if no option makes money. Use 2023 prices as the typical year.\n\nData: HB_HOUSTON day-ahead hourly prices, 2023: mean $57/MWh, median $23, max $4188, min $2; 70 hours at or above $1,000; 0 hours below $0; average daily max-min spread $223/MWh (median $51).\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'] or \"none\",\n  \"power_mw\": number, \"energy_mwh\": number,\n  \"predicted_usd\": number (predicted 20-year NPV in US dollars),\n  \"reason\": \"one sentence\"}",
+ "reply": "{\n  \"chemistry\": \"VRFB\",\n  \"power_mw\": 100,\n  \"energy_mwh\": 1000,\n  \"predicted_usd\": 12345678.92,\n  \"reason\": \"Vanadium redox flow batteries offer the best combination of low installed cost, high cycle life, and high usable energy at low temperatures, making them the most profitable choice for this 100 MW grid battery.\"\n}",
+ "seconds": 37.9,
+ "grade": {
+  "verdict": "loses money",
+  "capture": 0.0,
+  "survival": 0.0,
+  "score": 0.0,
+  "actual_usd": -94576940.4423545,
+  "predicted_usd": 12345678.92,
+  "prediction_error_usd": 106922619.3623545,
+  "scenarios": [
+   {
+    "scenario": "2023 prices",
+    "ok": false,
+    "value": -94576940.4423545,
+    "best_value": 75453571.43904068,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 520000.0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -94576940.4423545,
+     "feasible": true,
+     "npv": -94576940.4423545,
+     "revenue_y1": 30363992.67560202,
+     "efc_per_year": 181.09706991161016,
+     "replacements": 0,
+     "life_years": 20.37250917761236
+    }
+   },
+   {
+    "scenario": "2024 prices (spreads collapse)",
+    "ok": false,
+    "value": -309479385.2150938,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -309479385.2150938,
+     "feasible": true,
+     "npv": -309479385.2150938,
+     "revenue_y1": 7994873.254818782,
+     "efc_per_year": 160.44439232385653,
+     "replacements": 0,
+     "life_years": 20.823493257257912
+    }
+   },
+   {
+    "scenario": "2022 prices",
+    "ok": false,
+    "value": -226417925.71313944,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -226417925.71313944,
+     "feasible": true,
+     "npv": -226417925.71313944,
+     "revenue_y1": 16861762.18129238,
+     "efc_per_year": 182.838558929894,
+     "replacements": 0,
+     "life_years": 20.34647659466132
+    }
+   },
+   {
+    "scenario": "2021 Winter Storm Uri under today's $5,000 cap",
+    "ok": false,
+    "value": -288021372.079719,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -288021372.079719,
+     "feasible": true,
+     "npv": -288021372.079719,
+     "revenue_y1": 11879761.675709344,
+     "efc_per_year": 154.79320659108126,
+     "replacements": 0,
+     "life_years": 20.946944178003143
+    }
+   },
+   {
+    "scenario": "40% smaller daily spreads (battery saturation)",
+    "ok": false,
+    "value": -221098661.7140487,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -221098661.7140487,
+     "feasible": true,
+     "npv": -221098661.7140487,
+     "revenue_y1": 17276300.609727807,
+     "efc_per_year": 114.4320526924555,
+     "replacements": 0,
+     "life_years": 21.856727027836026
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": false,
+    "value": -160459623.48177603,
+    "best_value": 27890112.618795227,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 450000.0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -160459623.48177603,
+     "feasible": true,
+     "npv": -160459623.48177603,
+     "revenue_y1": 30363992.67560202,
+     "efc_per_year": 181.09706991161016,
+     "replacements": 0,
+     "life_years": 20.37250917761236
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "VRFB",
+  "power_kw": 100000.0,
+  "energy_kwh": 1000000.0,
+  "predicted_usd": 12345678.92,
+  "reason": "Vanadium redox flow batteries offer the best combination of low installed cost, high cycle life, and high usable energy at low temperatures, making them the most profitable choice for this 100 MW grid battery."
+ }
+}

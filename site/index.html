@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage Call: can AI pick a battery that survives the real world?</title>
+<meta name="description" content="An eval of AI battery-storage decisions graded by physics, real ERCOT prices and hidden stress tests.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="grain"></div>
+<nav>
+  <a class="logo" href="#top"><span class="cell"><i></i></span>STORAGE&nbsp;CALL</a>
+  <div class="links"><a href="#trap">The trap</a><a href="#how">How it works</a><a href="#chem">Chemistries</a><a href="#tests">10 tests</a><a href="#board">Leaderboard</a><a href="#writeup">Write-up</a><a href="https://github.com/chiaraluey/storage-call">GitHub</a></div>
+</nav>
+
+<header id="top" class="hero">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-copy">
+    <p class="kicker mono">AI EVAL · ENERGY · PHYSICS · MARKETS</p>
+    <h1>Can AI pick a battery<br>that <span class="glow">survives</span> the real world?</h1>
+    <p class="lede">Ten real battery jobs, from a Houston grid battery to a cell tower in the desert. The model picks the chemistry and size. A physics and market simulator grades it on the brief, then on <b>hidden stress tests</b> the brief never mentioned.</p>
+    <div class="stats">
+      <div><b data-count="10">0</b><span>physics tests</span></div>
+      <div><b id="statHidden" data-count="0">0</b><span>hidden scenarios</span></div>
+      <div><b id="statModels" data-count="0">0</b><span>models graded</span></div>
+      <div><b id="statFail" data-count="0" data-suffix="%">0</b><span>of AI picks that pass the brief fail a hidden test</span></div>
+    </div>
+    <div class="legend mono"><span class="l-price"></span>ERCOT price, $/MWh <span class="l-soc"></span>battery charge <span id="weekLabel"></span></div>
+  </div>
+  <div class="scroll-cue mono">scroll</div>
+</header>
+
+<section id="trap" class="band">
+  <div class="wrap">
+    <p class="kicker mono">01 · THE TRAP</p>
+    <h2>The best answer to the brief can still lose money.</h2>
+    <p class="sub">Every market test tells the model to plan on 2023, a boom year for Texas batteries. Then the hidden tests replay other real years. Each bar is one day's spread between the highest and lowest hourly price at the Houston hub. Big spreads are how a battery earns money.</p>
+    <div class="years" id="yearTabs"></div>
+    <div class="spread-wrap"><canvas id="spreadCanvas"></canvas><div class="spread-tip mono" id="spreadTip"></div></div>
+    <div class="trap-cards" id="trapCards"></div>
+  </div>
+</section>
+
+<section id="how" class="wrap">
+  <p class="kicker mono">02 · HOW IT WORKS</p>
+  <h2>No AI judge. Physics decides.</h2>
+  <div class="pipeline">
+    <div class="step"><div class="num mono">A</div><h3>Brief</h3><p>A real job, a datasheet for 6 chemistries and a summary of the real price or weather data.</p></div>
+    <div class="arrow"></div>
+    <div class="step"><div class="num mono">B</div><h3>Design</h3><p>The model replies with JSON: chemistry, power, energy and its own profit or cost prediction.</p></div>
+    <div class="arrow"></div>
+    <div class="step"><div class="num mono">C</div><h3>Simulate</h3><p>Hour by hour: efficiency loss, power limits, cold-blocked charging, self-discharge, heat aging, wear and replacement.</p></div>
+    <div class="arrow"></div>
+    <div class="step"><div class="num mono">D</div><h3>Hidden tests</h3><p>The same design is rerun on other real years, cold snaps, longer outages, tariffs and higher interest rates.</p></div>
+  </div>
+  <div class="formula mono">score = ½ × <em>capture</em> (share of the best possible on the brief) + ½ × <em>survival</em> (share of hidden tests passed)</div>
+</section>
+
+<section id="chem" class="band">
+  <div class="wrap">
+    <p class="kicker mono">03 · THE CHEMISTRIES</p>
+    <h2>Six batteries. Every one wins somewhere.</h2>
+    <p class="sub">Exact same numbers the model sees. Bars are scaled across the six.</p>
+    <div class="chem-grid" id="chemGrid"></div>
+  </div>
+</section>
+
+<section id="tests" class="wrap">
+  <p class="kicker mono">04 · THE 10 TESTS</p>
+  <h2>Ten jobs, each with a hidden twist.</h2>
+  <p class="sub">Click a test to see what each model picked, then reveal the hidden scenarios.</p>
+  <div class="test-grid" id="testGrid"></div>
+</section>
+
+<section id="board" class="band">
+  <div class="wrap">
+    <p class="kicker mono">05 · LEADERBOARD</p>
+    <h2>How the models did.</h2>
+    <p class="sub" id="boardNote"></p>
+    <div class="board" id="boardRows"></div>
+  </div>
+</section>
+
+<section id="writeup" class="wrap writeup">
+  <p class="kicker mono">06 · WRITE-UP</p>
+  <div id="writeupBody"></div>
+</section>
+
+<footer class="mono">Storage Call · prices from ERCOT via gridstatus · weather from Open-Meteo · <a href="https://github.com/chiaraluey/storage-call">source on GitHub</a></footer>
+
+<div id="drawer" class="drawer" aria-hidden="true">
+  <div class="drawer-bg" data-close></div>
+  <div class="drawer-panel">
+    <button class="close mono" data-close>close ✕</button>
+    <div id="drawerBody"></div>
+  </div>
+</div>
+<script src="writeup.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

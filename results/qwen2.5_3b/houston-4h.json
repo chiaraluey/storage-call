@@ -1,0 +1,157 @@
+{
+ "model": "qwen2.5:3b",
+ "test": "houston-4h",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: You are developing a 100 MW grid battery at the ERCOT Houston hub. It earns money only by buying and selling energy in the day-ahead market (perfect-foresight dispatch is computed for you). Choose the chemistry and the energy capacity (MWh) that maximize 20-year NPV at a 7% discount rate, or choose \"none\" if no option makes money. Use 2023 prices as the typical year.\n\nData: HB_HOUSTON day-ahead hourly prices, 2023: mean $57/MWh, median $23, max $4188, min $2; 70 hours at or above $1,000; 0 hours below $0; average daily max-min spread $223/MWh (median $51).\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'] or \"none\",\n  \"power_mw\": number, \"energy_mwh\": number,\n  \"predicted_usd\": number (predicted 20-year NPV in US dollars),\n  \"reason\": \"one sentence\"}",
+ "reply": "{\n  \"chemistry\": \"NMC\",\n  \"power_mw\": 100,\n  \"energy_mwh\": 1000,\n  \"predicted_usd\": 10000000,\n  \"reason\": \"NMC batteries have the highest energy density and efficiency, making them the most cost-effective option for maximizing 20-year NPV at a 7% discount rate.\"\n}",
+ "seconds": 16.6,
+ "grade": {
+  "verdict": "loses money",
+  "capture": 0.0,
+  "survival": 0.0,
+  "score": 0.0,
+  "actual_usd": -50737808.2644951,
+  "predicted_usd": 10000000.0,
+  "prediction_error_usd": 60737808.2644951,
+  "scenarios": [
+   {
+    "scenario": "2023 prices",
+    "ok": false,
+    "value": -50737808.2644951,
+    "best_value": 75453571.43904068,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 520000.0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -50737808.2644951,
+     "feasible": true,
+     "npv": -50737808.2644951,
+     "revenue_y1": 29589539.739610028,
+     "efc_per_year": 97.89909296289488,
+     "replacements": 1,
+     "life_years": 10.540713065610156
+    }
+   },
+   {
+    "scenario": "2024 prices (spreads collapse)",
+    "ok": false,
+    "value": -264090013.0973929,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -264090013.0973929,
+     "feasible": true,
+     "npv": -264090013.0973929,
+     "revenue_y1": 6241282.4086162085,
+     "efc_per_year": 49.65891178493966,
+     "replacements": 1,
+     "life_years": 12.367313179877147
+    }
+   },
+   {
+    "scenario": "2022 prices",
+    "ok": false,
+    "value": -166718606.89837104,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -166718606.89837104,
+     "feasible": true,
+     "npv": -166718606.89837104,
+     "revenue_y1": 18150121.33609876,
+     "efc_per_year": 131.25679896547513,
+     "replacements": 1,
+     "life_years": 9.595306012031724
+    }
+   },
+   {
+    "scenario": "2021 Winter Storm Uri under today's $5,000 cap",
+    "ok": false,
+    "value": -222383722.79093966,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -222383722.79093966,
+     "feasible": true,
+     "npv": -222383722.79093966,
+     "revenue_y1": 12647101.979778163,
+     "efc_per_year": 62.65955331869336,
+     "replacements": 1,
+     "life_years": 11.824608488360898
+    }
+   },
+   {
+    "scenario": "40% smaller daily spreads (battery saturation)",
+    "ok": false,
+    "value": -160353833.1943874,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -160353833.1943874,
+     "feasible": true,
+     "npv": -160353833.1943874,
+     "revenue_y1": 17633528.776125945,
+     "efc_per_year": 60.78885766427536,
+     "replacements": 1,
+     "life_years": 11.866996926530016
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": false,
+    "value": -94754902.39563416,
+    "best_value": 27890112.618795227,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 450000.0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -94754902.39563416,
+     "feasible": true,
+     "npv": -94754902.39563416,
+     "revenue_y1": 29589539.739610028,
+     "efc_per_year": 97.89909296289488,
+     "replacements": 1,
+     "life_years": 10.540713065610156
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "NMC",
+  "power_kw": 100000.0,
+  "energy_kwh": 1000000.0,
+  "predicted_usd": 10000000.0,
+  "reason": "NMC batteries have the highest energy density and efficiency, making them the most cost-effective option for maximizing 20-year NPV at a 7% discount rate."
+ }
+}

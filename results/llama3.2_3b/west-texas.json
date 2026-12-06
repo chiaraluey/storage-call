@@ -1,0 +1,157 @@
+{
+ "model": "llama3.2:3b",
+ "test": "west-texas",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: You are developing a 100 MW battery near Midland, Texas (ERCOT West hub), surrounded by solar and wind, so midday prices often go negative. Summers pass 40 C; the containers are air-conditioned but the HVAC saturates on the hottest days. It earns only from day-ahead arbitrage (perfect-foresight dispatch is computed for you). Choose chemistry and energy capacity (MWh) to maximize 20-year NPV at 7%, or \"none\". Use 2023 prices and weather as the typical year.\n\nData: HB_WEST day-ahead hourly prices, 2023: mean $56/MWh, median $23, max $4207, min $-10; 72 hours at or above $1,000; 183 hours below $0; average daily max-min spread $230/MWh (median $56).\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'] or \"none\",\n  \"power_mw\": number, \"energy_mwh\": number,\n  \"predicted_usd\": number (predicted 20-year NPV in US dollars),\n  \"reason\": \"one sentence\"}",
+ "reply": "{\"chemistry\": \"NaIon\", \"power_mw\": 100, \"energy_mwh\": 200, \"predicted_usd\": 123, \"reason\": \"NaIon's 85% round-trip efficiency and 15-year calendar life at 25C make it the best choice for this project.\"}",
+ "seconds": 9.9,
+ "grade": {
+  "verdict": "pass",
+  "capture": 0.2724,
+  "survival": 0.2,
+  "score": 0.2362,
+  "actual_usd": 21453686.340971895,
+  "predicted_usd": 123.0,
+  "prediction_error_usd": -21453563.340971895,
+  "scenarios": [
+   {
+    "scenario": "2023 prices",
+    "ok": true,
+    "value": 21453686.340971895,
+    "best_value": 78756058.40765207,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 520000.0
+    },
+    "capture": 0.27240680621577956,
+    "detail": {
+     "ok": true,
+     "value": 21453686.340971895,
+     "feasible": true,
+     "npv": 21453686.340971895,
+     "revenue_y1": 13225713.770744119,
+     "efc_per_year": 229.97173011092696,
+     "replacements": 2,
+     "life_years": 8.025936847212037
+    }
+   },
+   {
+    "scenario": "2024 prices",
+    "ok": false,
+    "value": -54056485.2881967,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -54056485.2881967,
+     "feasible": true,
+     "npv": -54056485.2881967,
+     "revenue_y1": 5238510.679631398,
+     "efc_per_year": 216.0226500316575,
+     "replacements": 2,
+     "life_years": 8.27292237566183
+    }
+   },
+   {
+    "scenario": "2022 prices",
+    "ok": false,
+    "value": -32923169.282542624,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -32923169.282542624,
+     "feasible": true,
+     "npv": -32923169.282542624,
+     "revenue_y1": 7737959.82258314,
+     "efc_per_year": 289.01323405407624,
+     "replacements": 2,
+     "life_years": 7.186096803940152
+    }
+   },
+   {
+    "scenario": "Equipment tariffs: capex +30%",
+    "ok": false,
+    "value": -6495183.96035555,
+    "best_value": 32523829.730586234,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 420000.0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -6495183.96035555,
+     "feasible": true,
+     "npv": -6495183.96035555,
+     "revenue_y1": 13225713.770744119,
+     "efc_per_year": 229.97173011092696,
+     "replacements": 2,
+     "life_years": 8.025936847212037
+    }
+   },
+   {
+    "scenario": "40% smaller daily spreads",
+    "ok": false,
+    "value": -21846404.201754525,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -21846404.201754525,
+     "feasible": true,
+     "npv": -21846404.201754525,
+     "revenue_y1": 7773999.51599577,
+     "efc_per_year": 148.35593593883434,
+     "replacements": 1,
+     "life_years": 9.597656831479526
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": true,
+    "value": 914002.208024346,
+    "best_value": 30564327.68909594,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 450000.0
+    },
+    "capture": 0.02990421439403764,
+    "detail": {
+     "ok": true,
+     "value": 914002.208024346,
+     "feasible": true,
+     "npv": 914002.208024346,
+     "revenue_y1": 13225713.770744119,
+     "efc_per_year": 229.97173011092696,
+     "replacements": 2,
+     "life_years": 8.025936847212037
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "NaIon",
+  "power_kw": 100000.0,
+  "energy_kwh": 200000.0,
+  "predicted_usd": 123.0,
+  "reason": "NaIon's 85% round-trip efficiency and 15-year calendar life at 25C make it the best choice for this project."
+ }
+}

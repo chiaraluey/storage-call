@@ -1,0 +1,157 @@
+{
+ "model": "phi4-mini",
+ "test": "houston-4h",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: You are developing a 100 MW grid battery at the ERCOT Houston hub. It earns money only by buying and selling energy in the day-ahead market (perfect-foresight dispatch is computed for you). Choose the chemistry and the energy capacity (MWh) that maximize 20-year NPV at a 7% discount rate, or choose \"none\" if no option makes money. Use 2023 prices as the typical year.\n\nData: HB_HOUSTON day-ahead hourly prices, 2023: mean $57/MWh, median $23, max $4188, min $2; 70 hours at or above $1,000; 0 hours below $0; average daily max-min spread $223/MWh (median $51).\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'] or \"none\",\n  \"power_mw\": number, \"energy_mwh\": number,\n  \"predicted_usd\": number (predicted 20-year NPV in US dollars),\n  \"reason\": \"one sentence\"}",
+ "reply": "```json\n{\n  \"chemistry\": \"NMC\",\n  \"power_mw\": 100,\n  \"energy_mwh\": 100,\n  \"predicted_usd\": 0,\n  \"reason\": \"None of the options make money under the given conditions.\"\n}\n```",
+ "seconds": 17.0,
+ "grade": {
+  "verdict": "loses money",
+  "capture": 0.0,
+  "survival": 0.0,
+  "score": 0.0,
+  "actual_usd": -1474007.1500653177,
+  "predicted_usd": 0.0,
+  "prediction_error_usd": 1474007.1500653177,
+  "scenarios": [
+   {
+    "scenario": "2023 prices",
+    "ok": false,
+    "value": -1474007.1500653177,
+    "best_value": 75453571.43904068,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 520000.0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -1474007.1500653177,
+     "feasible": true,
+     "npv": -1474007.1500653177,
+     "revenue_y1": 7285103.849628404,
+     "efc_per_year": 210.57583756338047,
+     "replacements": 2,
+     "life_years": 7.870074658906229
+    }
+   },
+   {
+    "scenario": "2024 prices (spreads collapse)",
+    "ok": false,
+    "value": -46303579.92042136,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -46303579.92042136,
+     "feasible": true,
+     "npv": -46303579.92042136,
+     "revenue_y1": 2500143.101472479,
+     "efc_per_year": 175.97872369344162,
+     "replacements": 2,
+     "life_years": 8.550685973640828
+    }
+   },
+   {
+    "scenario": "2022 prices",
+    "ok": false,
+    "value": -29260519.78674976,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -29260519.78674976,
+     "feasible": true,
+     "npv": -29260519.78674976,
+     "revenue_y1": 4562908.223731694,
+     "efc_per_year": 284.6163320828265,
+     "replacements": 2,
+     "life_years": 6.755175950912054
+    }
+   },
+   {
+    "scenario": "2021 Winter Storm Uri under today's $5,000 cap",
+    "ok": false,
+    "value": -43366773.119546734,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -43366773.119546734,
+     "feasible": true,
+     "npv": -43366773.119546734,
+     "revenue_y1": 2996161.8918040222,
+     "efc_per_year": 200.4127033048811,
+     "replacements": 2,
+     "life_years": 8.069237997255371
+    }
+   },
+   {
+    "scenario": "40% smaller daily spreads (battery saturation)",
+    "ok": false,
+    "value": -25137777.076287802,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -25137777.076287802,
+     "feasible": true,
+     "npv": -25137777.076287802,
+     "revenue_y1": 4271259.822118084,
+     "efc_per_year": 136.7651497015203,
+     "replacements": 1,
+     "life_years": 9.436202944151642
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": false,
+    "value": -11890126.519165719,
+    "best_value": 27890112.618795227,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 450000.0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -11890126.519165719,
+     "feasible": true,
+     "npv": -11890126.519165719,
+     "revenue_y1": 7285103.849628404,
+     "efc_per_year": 210.57583756338047,
+     "replacements": 2,
+     "life_years": 7.870074658906229
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "NMC",
+  "power_kw": 100000.0,
+  "energy_kwh": 100000.0,
+  "predicted_usd": 0.0,
+  "reason": "None of the options make money under the given conditions."
+ }
+}

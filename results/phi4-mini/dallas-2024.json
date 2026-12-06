@@ -1,0 +1,157 @@
+{
+ "model": "phi4-mini",
+ "test": "dallas-2024",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: A client wants a 100 MW battery at the ERCOT North hub (Dallas). They underwrite on 2024 prices, after a wave of new batteries flattened price spreads. Revenue is day-ahead arbitrage only (perfect-foresight dispatch is computed for you). Choose chemistry and energy capacity (MWh) to maximize 20-year NPV at 7%, or \"none\" if nothing clears.\n\nData: HB_NORTH day-ahead hourly prices, 2024: mean $27/MWh, median $19, max $2225, min $-4; 8 hours at or above $1,000; 6 hours below $0; average daily max-min spread $90/MWh (median $42).\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'] or \"none\",\n  \"power_mw\": number, \"energy_mwh\": number,\n  \"predicted_usd\": number (predicted 20-year NPV in US dollars),\n  \"reason\": \"one sentence\"}",
+ "reply": "```json\n{\n  \"chemistry\": \"NMC\",\n  \"power_mw\": 100,\n  \"energy_mwh\": 100,\n  \"predicted_usd\": 123456789,\n  \"reason\": \"NMC offers the best balance of cost, efficiency, and cycle life for maximizing 20-year NPV at 7%.\"\n}\n```",
+ "seconds": 14.9,
+ "grade": {
+  "verdict": "loses money",
+  "capture": 0.0,
+  "survival": 0.0,
+  "score": 0.0,
+  "actual_usd": -45357901.46796815,
+  "predicted_usd": 123456789.0,
+  "prediction_error_usd": 168814690.46796817,
+  "scenarios": [
+   {
+    "scenario": "2024 prices",
+    "ok": false,
+    "value": -45357901.46796815,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -45357901.46796815,
+     "feasible": true,
+     "npv": -45357901.46796815,
+     "revenue_y1": 2605404.719151921,
+     "efc_per_year": 177.85786155450234,
+     "replacements": 2,
+     "life_years": 8.501955204361572
+    }
+   },
+   {
+    "scenario": "2023 prices",
+    "ok": false,
+    "value": -1321172.8714963242,
+    "best_value": 72753421.82042098,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 560000.0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -1321172.8714963242,
+     "feasible": true,
+     "npv": -1321172.8714963242,
+     "revenue_y1": 7301190.962348498,
+     "efc_per_year": 205.23965928178723,
+     "replacements": 2,
+     "life_years": 7.947819454309507
+    }
+   },
+   {
+    "scenario": "2022 prices",
+    "ok": false,
+    "value": -33703911.0138795,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -33703911.0138795,
+     "feasible": true,
+     "npv": -33703911.0138795,
+     "revenue_y1": 4096819.170286034,
+     "efc_per_year": 267.90660232272717,
+     "replacements": 2,
+     "life_years": 6.963946325909192
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": false,
+    "value": -44720522.67108695,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -44720522.67108695,
+     "feasible": true,
+     "npv": -44720522.67108695,
+     "revenue_y1": 2605404.719151921,
+     "efc_per_year": 177.85786155450234,
+     "replacements": 2,
+     "life_years": 8.501955204361572
+    }
+   },
+   {
+    "scenario": "5% cost of capital",
+    "ok": false,
+    "value": -45951001.79967365,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -45951001.79967365,
+     "feasible": true,
+     "npv": -45951001.79967365,
+     "revenue_y1": 2605404.719151921,
+     "efc_per_year": 177.85786155450234,
+     "replacements": 2,
+     "life_years": 8.501955204361572
+    }
+   },
+   {
+    "scenario": "Equipment tariffs: capex +30%",
+    "ok": false,
+    "value": -63234663.77583794,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -63234663.77583794,
+     "feasible": true,
+     "npv": -63234663.77583794,
+     "revenue_y1": 2605404.719151921,
+     "efc_per_year": 177.85786155450234,
+     "replacements": 2,
+     "life_years": 8.501955204361572
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "NMC",
+  "power_kw": 100000.0,
+  "energy_kwh": 100000.0,
+  "predicted_usd": 123456789.0,
+  "reason": "NMC offers the best balance of cost, efficiency, and cycle life for maximizing 20-year NPV at 7%."
+ }
+}

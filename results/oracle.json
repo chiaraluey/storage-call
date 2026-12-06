@@ -1,0 +1,508 @@
+{
+ "houston-4h": [
+  {
+   "scenario": "2023 prices",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 100000,
+    "energy_kwh": 520000.0
+   },
+   "value": 75453571.43904068
+  },
+  {
+   "scenario": "2024 prices (spreads collapse)",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "2022 prices",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "2021 Winter Storm Uri under today's $5,000 cap",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "40% smaller daily spreads (battery saturation)",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "11% cost of capital",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 100000,
+    "energy_kwh": 450000.0
+   },
+   "value": 27890112.618795227
+  }
+ ],
+ "west-texas": [
+  {
+   "scenario": "2023 prices",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 100000,
+    "energy_kwh": 520000.0
+   },
+   "value": 78756058.40765207
+  },
+  {
+   "scenario": "2024 prices",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "2022 prices",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "Equipment tariffs: capex +30%",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 100000,
+    "energy_kwh": 420000.0
+   },
+   "value": 32523829.730586234
+  },
+  {
+   "scenario": "40% smaller daily spreads",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "11% cost of capital",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 100000,
+    "energy_kwh": 450000.0
+   },
+   "value": 30564327.68909594
+  }
+ ],
+ "dallas-2024": [
+  {
+   "scenario": "2024 prices",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "2023 prices",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 100000,
+    "energy_kwh": 560000.0
+   },
+   "value": 72753421.82042098
+  },
+  {
+   "scenario": "2022 prices",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "11% cost of capital",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "5% cost of capital",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "Equipment tariffs: capex +30%",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  }
+ ],
+ "houston-pad": [
+  {
+   "scenario": "2023 prices",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 8333.333333333334,
+    "energy_kwh": 30000
+   },
+   "value": 1190483.8155711794
+  },
+  {
+   "scenario": "2024 prices",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "2022 prices",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "40% smaller daily spreads",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "11% cost of capital",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  },
+  {
+   "scenario": "Equipment tariffs: capex +30%",
+   "design": {
+    "chemistry": "none",
+    "power_kw": 0,
+    "energy_kwh": 0
+   },
+   "value": 0.0
+  }
+ ],
+ "ithaca-home": [
+  {
+   "scenario": "72 h outage, 16 Jan 2024",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 1.25,
+    "energy_kwh": 62.42107033729553
+   },
+   "value": 40791.82108768778
+  },
+  {
+   "scenario": "Winter Storm Elliott, 23 Dec 2022",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 1.0,
+    "energy_kwh": 62.28831386566162
+   },
+   "value": 40414.875155520094
+  },
+  {
+   "scenario": "Arctic blast, 3 Feb 2023",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 1.25,
+    "energy_kwh": 45.28175354003906
+   },
+   "value": 29994.051505416202
+  },
+  {
+   "scenario": "4-day outage, 21 Jan 2022",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 1.25,
+    "energy_kwh": 70.91598868370056
+   },
+   "value": 46143.61964592295
+  },
+  {
+   "scenario": "11% cost of capital",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 1.25,
+    "energy_kwh": 62.42107033729553
+   },
+   "value": 40719.931921592666
+  }
+ ],
+ "datacenter-ups": [
+  {
+   "scenario": "2,000 kW for 15 min, 25 C room",
+   "design": {
+    "chemistry": "NMC",
+    "power_kw": 2000,
+    "energy_kwh": 1000.0
+   },
+   "value": 962609.0999931899
+  },
+  {
+   "scenario": "Load grows to 2,500 kW",
+   "design": {
+    "chemistry": "NMC",
+    "power_kw": 2500,
+    "energy_kwh": 1250.0
+   },
+   "value": 1203261.3749914872
+  },
+  {
+   "scenario": "Room raised to 32 C to save cooling",
+   "design": {
+    "chemistry": "NMC",
+    "power_kw": 2000,
+    "energy_kwh": 1000.0
+   },
+   "value": 989305.2748687144
+  },
+  {
+   "scenario": "Generator start needs 30 min",
+   "design": {
+    "chemistry": "NMC",
+    "power_kw": 2000,
+    "energy_kwh": 1332.5082659721375
+   },
+   "value": 1056148.6916380825
+  },
+  {
+   "scenario": "11% cost of capital",
+   "design": {
+    "chemistry": "NMC",
+    "power_kw": 2000,
+    "energy_kwh": 1000.0
+   },
+   "value": 903046.2679631728
+  }
+ ],
+ "cycling-contract": [
+  {
+   "scenario": "3 cycles/day, 25 C",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 12500.0,
+    "energy_kwh": 26959.030330181122
+   },
+   "value": 15353536.360536538
+  },
+  {
+   "scenario": "Contract upsized to 4 cycles/day",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 12500.0,
+    "energy_kwh": 26959.03182029724
+   },
+   "value": 17018172.76749109
+  },
+  {
+   "scenario": "HVAC undersized: cells average 35 C",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 12500.0,
+    "energy_kwh": 27231.34383559227
+   },
+   "value": 17201690.629872657
+  },
+  {
+   "scenario": "11% cost of capital",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 12500.0,
+    "energy_kwh": 26959.030330181122
+   },
+   "value": 13626818.280831704
+  },
+  {
+   "scenario": "Equipment tariffs: capex +30%",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 12500.0,
+    "energy_kwh": 26959.030330181122
+   },
+   "value": 19959597.268697497
+  }
+ ],
+ "wind-firming": [
+  {
+   "scenario": "96 h lull, 7-day recharge, Jan 2023",
+   "design": {
+    "chemistry": "IronAir",
+    "power_kw": 75000.0,
+    "energy_kwh": 10449350.327253342
+   },
+   "value": 340905272.5712725
+  },
+  {
+   "scenario": "120 h lull",
+   "design": {
+    "chemistry": "IronAir",
+    "power_kw": 75000.0,
+    "energy_kwh": 15825338.959693909
+   },
+   "value": 448425045.22008383
+  },
+  {
+   "scenario": "Only 4 days to recharge",
+   "design": {
+    "chemistry": "IronAir",
+    "power_kw": 50000,
+    "energy_kwh": 16505915.522575378
+   },
+   "value": 418063821.1356447
+  },
+  {
+   "scenario": "Winter Storm Uri, 13 Feb 2021",
+   "design": {
+    "chemistry": "IronAir",
+    "power_kw": 75000.0,
+    "energy_kwh": 11417201.310396194
+   },
+   "value": 360262292.23412955
+  },
+  {
+   "scenario": "11% cost of capital",
+   "design": {
+    "chemistry": "IronAir",
+    "power_kw": 75000.0,
+    "energy_kwh": 10449350.327253342
+   },
+   "value": 337945750.6771046
+  }
+ ],
+ "offgrid-telecom": [
+  {
+   "scenario": "2023 weather",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 9,
+    "energy_kwh": 297.7947835922241
+   },
+   "value": 63078.66897890465
+  },
+  {
+   "scenario": "2021 weather (Winter Storm Uri)",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 12,
+    "energy_kwh": 217.93937301635742
+   },
+   "value": 62194.217157376195
+  },
+  {
+   "scenario": "2022 weather",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 12,
+    "energy_kwh": 210.98575973510742
+   },
+   "value": 46890.10162763458
+  },
+  {
+   "scenario": "5G upgrade: 4 kW load",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 16,
+    "energy_kwh": 536.8890380859375
+   },
+   "value": 148287.01702220505
+  },
+  {
+   "scenario": "11% cost of capital",
+   "design": {
+    "chemistry": "LFP",
+    "power_kw": 9,
+    "energy_kwh": 297.7947835922241
+   },
+   "value": 62906.13498027638
+  }
+ ],
+ "ithaca-charger": [
+  {
+   "scenario": "January 2024",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 250,
+    "energy_kwh": 250.0
+   },
+   "value": 279712.3317671829
+  },
+  {
+   "scenario": "Winter Storm Elliott week, Dec 2022",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 250,
+    "energy_kwh": 250.0
+   },
+   "value": 279712.3317671828
+  },
+  {
+   "scenario": "Arctic blast, Feb 2023",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 250,
+    "energy_kwh": 250.0
+   },
+   "value": 279712.3317671828
+  },
+  {
+   "scenario": "Holiday rush: 1.5x sessions, Jan 2024",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 250,
+    "energy_kwh": 250.0
+   },
+   "value": 311633.8220581028
+  },
+  {
+   "scenario": "11% cost of capital",
+   "design": {
+    "chemistry": "NaIon",
+    "power_kw": 250,
+    "energy_kwh": 250.0
+   },
+   "value": 261404.52350308606
+  }
+ ]
+}

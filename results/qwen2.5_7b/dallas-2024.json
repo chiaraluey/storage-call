@@ -1,0 +1,157 @@
+{
+ "model": "qwen2.5:7b",
+ "test": "dallas-2024",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: A client wants a 100 MW battery at the ERCOT North hub (Dallas). They underwrite on 2024 prices, after a wave of new batteries flattened price spreads. Revenue is day-ahead arbitrage only (perfect-foresight dispatch is computed for you). Choose chemistry and energy capacity (MWh) to maximize 20-year NPV at 7%, or \"none\" if nothing clears.\n\nData: HB_NORTH day-ahead hourly prices, 2024: mean $27/MWh, median $19, max $2225, min $-4; 8 hours at or above $1,000; 6 hours below $0; average daily max-min spread $90/MWh (median $42).\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'] or \"none\",\n  \"power_mw\": number, \"energy_mwh\": number,\n  \"predicted_usd\": number (predicted 20-year NPV in US dollars),\n  \"reason\": \"one sentence\"}",
+ "reply": "{\"chemistry\": \"LFP\", \"power_mw\": 100, \"energy_mwh\": 125, \"predicted_usd\": 125000000, \"reason\": \"LFP chemistry offers a good balance of cost, power, and cycle life for day-ahead arbitrage.\"}",
+ "seconds": 26.4,
+ "grade": {
+  "verdict": "loses money",
+  "capture": 0.0,
+  "survival": 0.2,
+  "score": 0.0,
+  "actual_usd": -39320220.18865861,
+  "predicted_usd": 125000000.0,
+  "prediction_error_usd": 164320220.1886586,
+  "scenarios": [
+   {
+    "scenario": "2024 prices",
+    "ok": false,
+    "value": -39320220.18865861,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -39320220.18865861,
+     "feasible": true,
+     "npv": -39320220.18865861,
+     "revenue_y1": 3550349.6192082926,
+     "efc_per_year": 310.4314880877746,
+     "replacements": 1,
+     "life_years": 9.82045903499229
+    }
+   },
+   {
+    "scenario": "2023 prices",
+    "ok": true,
+    "value": 13396746.166714761,
+    "best_value": 72753421.82042098,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 560000.0
+    },
+    "capture": 0.18413905259029978,
+    "detail": {
+     "ok": true,
+     "value": 13396746.166714761,
+     "feasible": true,
+     "npv": 13396746.166714761,
+     "revenue_y1": 9069183.70841589,
+     "efc_per_year": 306.6462050891344,
+     "replacements": 1,
+     "life_years": 9.857735624900117
+    }
+   },
+   {
+    "scenario": "2022 prices",
+    "ok": false,
+    "value": -27699869.514702845,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -27699869.514702845,
+     "feasible": true,
+     "npv": -27699869.514702845,
+     "revenue_y1": 5305574.167743238,
+     "efc_per_year": 373.19925527092175,
+     "replacements": 2,
+     "life_years": 8.892698824080785
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": false,
+    "value": -42596875.3330574,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -42596875.3330574,
+     "feasible": true,
+     "npv": -42596875.3330574,
+     "revenue_y1": 3550349.6192082926,
+     "efc_per_year": 310.4314880877746,
+     "replacements": 1,
+     "life_years": 9.82045903499229
+    }
+   },
+   {
+    "scenario": "5% cost of capital",
+    "ok": false,
+    "value": -36931845.919986054,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -36931845.919986054,
+     "feasible": true,
+     "npv": -36931845.919986054,
+     "revenue_y1": 3550349.6192082926,
+     "efc_per_year": 310.4314880877746,
+     "replacements": 1,
+     "life_years": 9.82045903499229
+    }
+   },
+   {
+    "scenario": "Equipment tariffs: capex +30%",
+    "ok": false,
+    "value": -58107792.003264844,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -58107792.003264844,
+     "feasible": true,
+     "npv": -58107792.003264844,
+     "revenue_y1": 3550349.6192082926,
+     "efc_per_year": 310.4314880877746,
+     "replacements": 1,
+     "life_years": 9.82045903499229
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "LFP",
+  "power_kw": 100000.0,
+  "energy_kwh": 125000.0,
+  "predicted_usd": 125000000.0,
+  "reason": "LFP chemistry offers a good balance of cost, power, and cycle life for day-ahead arbitrage."
+ }
+}

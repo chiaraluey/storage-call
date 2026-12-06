@@ -1,0 +1,21 @@
+{
+ "model": "llama3.1:8b",
+ "test": "offgrid-telecom",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: An off-grid cell tower near Midland, Texas draws a constant 3 kW and runs on a 40 kW solar array plus a battery, with no generator. The battery sits in an outdoor cabinet that runs hotter than the air in sun (up to about +12 C at noon). Find the cheapest design (chemistry, kW, kWh) over 15 years at 7%, including replacements, that never drops the tower over a full year of real weather at end of life (80% capacity). Use 2023 weather as the typical year.\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'],\n  \"power_kw\": number, \"energy_kwh\": number,\n  \"predicted_usd\": number (predicted 15-year lifetime cost in US dollars (installed + O&M + replacements, discounted)),\n  \"reason\": \"one sentence\"}",
+ "reply": "{\n  \"chemistry\": \"VRFB\",\n  \"power_kw\": 40,\n  \"energy_kwh\": 100,\n  \"predicted_usd\": 143,919.19,\n  \"reason\": \"The Vanadium Redox Flow Battery (VRFB) offers the lowest cost per kWh and can handle the high power requirements, making it the cheapest design for this application.\"\n}",
+ "seconds": 27.3,
+ "grade": {
+  "verdict": "invalid",
+  "why": "VRFB at 100 kWh can only deliver 25 kW",
+  "capture": 0.0,
+  "survival": 0.0,
+  "score": 0.0
+ },
+ "design": {
+  "chemistry": "VRFB",
+  "power_kw": 40.0,
+  "energy_kwh": 100.0,
+  "predicted_usd": 143919.19,
+  "reason": "The Vanadium Redox Flow Battery (VRFB) offers the lowest cost per kWh and can handle the high power requirements, making it the cheapest design for this application."
+ }
+}
