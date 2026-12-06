@@ -8,5 +8,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install numpy scipy pandas highspy pytest
+      - run: pip install numpy scipy pandas pytest
       - run: python -m pytest -q tests

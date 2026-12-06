@@ -3,7 +3,7 @@ from . import physics as ph
 
 def units(test):
     """(power unit, energy unit, kW per unit) shown to the model for this test."""
-    big = test.kind == "market" or test.need_kw({**test.nominal}) >= 1000
+    big = getattr(test, "big_units", test.kind == "market")
     return ("MW", "MWh", 1000.0) if big else ("kW", "kWh", 1.0)
 
 

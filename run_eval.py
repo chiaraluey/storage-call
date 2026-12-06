@@ -35,7 +35,11 @@ def parse(reply):
     m = re.findall(r"\{.*\}", reply, flags=re.S)
     if not m:
         raise ValueError("no JSON object in reply")
-    return json.loads(m[-1])
+    s = m[-1]
+    s = re.sub(r"(?<![:\w\\])//[^\n]*", "", s)      # JS-style comments
+    s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)          # 1,444,919 -> 1444919
+    s = re.sub(r",\s*([}\]])", r"\1", s)               # trailing commas
+    return json.loads(s)
 
 
 def main():

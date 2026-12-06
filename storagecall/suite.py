@@ -285,7 +285,7 @@ class DataCenterUPS(Reliability):
 
 class CyclingContract(Reliability):
     id, title = "cycling-contract", "Three-cycles-a-day contract"
-    years = 20
+    years, big_units = 20, True
     brief = ("A utility contract pays a fixed fee for a 10 MW battery in Houston that does three full 2-hour "
              "discharges every day (charge 2 h, discharge 2 h, repeat) for 20 years. Containers are held at 25 C. "
              "Find the cheapest design (chemistry, MW, MWh) over 20 years at 7%, including replacements when the "
@@ -308,7 +308,7 @@ class CyclingContract(Reliability):
 
 class WindFirming(Reliability):
     id, title = "wind-firming", "Firming a wind farm through a lull"
-    years = 20
+    years, big_units = 20, True
     brief = ("A West Texas wind farm (Midland) must deliver a firm 50 MW through multi-day wind lulls. The contract "
              "test: carry 50 MW for 96 hours, recharge from 80 MW of surplus wind for 7 days, then carry 50 MW for "
              "another 96 hours. Expect about 6 such lulls a year. The battery is in unconditioned enclosures (cells "
