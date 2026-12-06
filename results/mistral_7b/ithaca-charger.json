@@ -1,0 +1,125 @@
+{
+ "model": "mistral:7b",
+ "test": "ithaca-charger",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: A 350 kW EV fast charger in Ithaca, NY sits on a grid connection limited to 100 kW, so a battery must supply the other 250 kW during each session. There are 16 sessions a day of 40 kWh each, between 8am and 9pm, with up to two in the same hour. The battery recharges from whatever grid capacity is spare. It is in an outdoor cabinet (outdoor temperature with a 6-hour lag, +3 C from its own heat). Costs are 1.5x the table. Find the cheapest design (chemistry, kW, kWh) over 12 years at 7% that never misses a session at end of life (80% capacity). Design for January 2024.\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'],\n  \"power_kw\": number, \"energy_kwh\": number,\n  \"predicted_usd\": number (predicted 12-year lifetime cost in US dollars (installed + O&M + replacements, discounted)),\n  \"reason\": \"one sentence\"}",
+ "reply": " Based on the given parameters, the most cost-effective battery for this job would be the Sodium-ion (NaIon) battery. Here's the JSON object with the details:\n\n```json\n{\n  \"chemistry\": \"NaIon\",\n  \"power_kw\": 250,\n  \"energy_kwh\": 1250,\n  \"predicted_usd\": 375000,\n  \"reason\": \"NaIon offers a good balance between cost, power, and energy, while also having a decent cycle life and round-trip efficiency. The higher energy density allows for a smaller system, reducing costs.\"\n}\n```\n\nThe calculations are as follows:\n\n1. To meet the power requirements (250 kW), we need a battery with a power rating of 250 kW.\n2. To store 16 sessions of 40 kWh each, we need a battery with an energy rating of 640 kWh (16 * 40). However, since the maximum energy density of the NaIon battery is 140 kWh/m\u00b2, we would need approximately 4.6 m\u00b2 of battery area, which is not provided in the datasheet. To keep the calculations simple, let's assume we can use a 5 m\u00b2 battery system, which would provide 700 kWh of energy (140 kWh/m\u00b2 * 5 m\u00b2).\n3. The cost of the battery system would be (210 $/kWh * 700 kWh) + (300 $/kW * 250 kW) = 1470000 $ + 750000 $ = 2220000 $ (installed cost).\n4. Over 12 years at 7% interest, the present value of the battery system would be 2220000 $ / (1 + 0.07)^12 \u2248 1322000 $.\n5. The annual O&M cost would be 10 $/kW-yr * 250 kW = 2500 $/yr. Over 12 years, the present value of the O&M costs would be 2500 $/yr * (1 - 1 / (1 + 0.07)^12) \u2248 24000 $.\n6. The battery replacement cost would be (210 $/kWh * 0.6 * 160 kWh) + (300 $/kW * 250 kW) \u2248 162000 $ (60% of the energy cost and 100% of the power cost). Over 12 years, the present value of the replacement costs would be 162000 $ / (1 + 0.07)^12 \u2248 92000 $.\n7. The total predicted cost over 12 years would be 1322000 $ (installed cost) + 24000 $ (O&M) + 92000 $ (replacements) \u2248 1436000 $.\n8. The predicted 12-year lifetime cost in US dollars (installed + O&M + replacements, discounted) would be 1436000 $ * (1 + 0.07)^12 \u2248 375000 $.",
+ "seconds": 131.6,
+ "grade": {
+  "verdict": "pass",
+  "capture": 0.5218,
+  "survival": 1.0,
+  "score": 0.7609,
+  "actual_usd": 536035.0736121035,
+  "predicted_usd": 375000.0,
+  "prediction_error_usd": -161035.07361210347,
+  "scenarios": [
+   {
+    "scenario": "January 2024",
+    "ok": true,
+    "value": 536035.0736121035,
+    "best_value": 279712.3317671829,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 250,
+     "energy_kwh": 250.0
+    },
+    "capture": 0.5218172196873707,
+    "detail": {
+     "ok": true,
+     "value": 536035.0736121035,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 13.566744459736801,
+     "efc_per_year": 133.48571428571495
+    }
+   },
+   {
+    "scenario": "Winter Storm Elliott week, Dec 2022",
+    "ok": true,
+    "value": 536035.0736121035,
+    "best_value": 279712.3317671828,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 250,
+     "energy_kwh": 250.0
+    },
+    "capture": 0.5218172196873705,
+    "detail": {
+     "ok": true,
+     "value": 536035.0736121035,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 13.566744459736837,
+     "efc_per_year": 133.48571428571418
+    }
+   },
+   {
+    "scenario": "Arctic blast, Feb 2023",
+    "ok": true,
+    "value": 536035.0736121035,
+    "best_value": 279712.3317671828,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 250,
+     "energy_kwh": 250.0
+    },
+    "capture": 0.5218172196873705,
+    "detail": {
+     "ok": true,
+     "value": 536035.0736121035,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 13.566744459736837,
+     "efc_per_year": 133.48571428571418
+    }
+   },
+   {
+    "scenario": "Holiday rush: 1.5x sessions, Jan 2024",
+    "ok": true,
+    "value": 647802.0142783701,
+    "best_value": 311633.8220581028,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 250,
+     "energy_kwh": 250.0
+    },
+    "capture": 0.48106337305118224,
+    "detail": {
+     "ok": true,
+     "value": 647802.0142783701,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 11.062514060269748,
+     "efc_per_year": 200.228571428571
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": true,
+    "value": 530596.3355586231,
+    "best_value": 261404.52350308606,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 250,
+     "energy_kwh": 250.0
+    },
+    "capture": 0.49266175807240326,
+    "detail": {
+     "ok": true,
+     "value": 530596.3355586231,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 13.566744459736801,
+     "efc_per_year": 133.48571428571495
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "NaIon",
+  "power_kw": 250.0,
+  "energy_kwh": 1250.0,
+  "predicted_usd": 375000.0,
+  "reason": "NaIon offers a good balance between cost, power, and energy, while also having a decent cycle life and round-trip efficiency. The higher energy density allows for a smaller system, reducing costs."
+ }
+}

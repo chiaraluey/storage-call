@@ -1,0 +1,21 @@
+{
+ "model": "qwen2.5:7b",
+ "test": "datacenter-ups",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: A data center needs a battery UPS that carries 2,000 kW of IT load for 15 minutes until generators start. It sits on float almost all the time (a few discharges a year) in a 25 C battery room. Find the cheapest design (chemistry, kW, kWh) over 15 years at 7% that still delivers 2,000 kW for 15 minutes at end of life (80% capacity).\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'],\n  \"power_kw\": number, \"energy_kwh\": number,\n  \"predicted_usd\": number (predicted 15-year lifetime cost in US dollars (installed + O&M + replacements, discounted)),\n  \"reason\": \"one sentence\"}",
+ "reply": "{\"chemistry\": \"LFP\", \"power_kw\": 2000, \"energy_kwh\": 1314.81, \"predicted_usd\": 135723.14, \"reason\": \"LFP chemistry offers a good balance of cost, energy, and cycle life, making it suitable for the application.\"}",
+ "seconds": 33.5,
+ "design": {
+  "chemistry": "LFP",
+  "power_kw": 2000.0,
+  "energy_kwh": 1314.81,
+  "predicted_usd": 135723.14,
+  "reason": "LFP chemistry offers a good balance of cost, energy, and cycle life, making it suitable for the application."
+ },
+ "grade": {
+  "verdict": "invalid",
+  "why": "LFP at 1314.81 kWh can only deliver 1314.81 kW",
+  "capture": 0.0,
+  "survival": 0.0,
+  "score": 0.0
+ }
+}

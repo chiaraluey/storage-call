@@ -8,7 +8,7 @@ const size = d => d.chemistry === 'none' ? 'build nothing' : (d.power_kw >= 1000
 const dpr = () => Math.min(2, window.devicePixelRatio || 1);
 function fit(cv){ const r = cv.getBoundingClientRect(), k = dpr(); cv.width = r.width*k; cv.height = r.height*k; const x = cv.getContext('2d'); x.setTransform(k,0,0,k,0,0); return [x, r.width, r.height]; }
 
-fetch('data.json').then(r => r.json()).then(D => { window.D = D; hero(D); trap(D); chems(D); tests(D); board(D); writeup(D); stats(D); observe(); });
+fetch('data.json').then(r => r.json()).then(D => { window.D = D; hero(D); trap(D); chems(D); tests(D); board(D); writeup(D); stats(D); observe(); if (location.hash) document.querySelector(location.hash)?.scrollIntoView(); });
 
 // ---------- hero: real price week, battery charging and selling, particles ----------
 function hero(D){

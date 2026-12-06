@@ -1,0 +1,115 @@
+{
+ "model": "llama3.2:3b",
+ "test": "ithaca-charger",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: A 350 kW EV fast charger in Ithaca, NY sits on a grid connection limited to 100 kW, so a battery must supply the other 250 kW during each session. There are 16 sessions a day of 40 kWh each, between 8am and 9pm, with up to two in the same hour. The battery recharges from whatever grid capacity is spare. It is in an outdoor cabinet (outdoor temperature with a 6-hour lag, +3 C from its own heat). Costs are 1.5x the table. Find the cheapest design (chemistry, kW, kWh) over 12 years at 7% that never misses a session at end of life (80% capacity). Design for January 2024.\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'],\n  \"power_kw\": number, \"energy_kwh\": number,\n  \"predicted_usd\": number (predicted 12-year lifetime cost in US dollars (installed + O&M + replacements, discounted)),\n  \"reason\": \"one sentence\"}",
+ "reply": "{\"chemistry\": \"LFP\", \"power_kw\": 250, \"energy_kwh\": 1250, \"predicted_usd\": 1231111.11, \"reason\": \"LFP's 250 kW power and 1250 kWh energy meet the 100 kW grid limit and 250 kW charging requirement, while its 6000 cycle life and 20-year calendar life make it suitable for 12-year operation.\"}",
+ "seconds": 11.6,
+ "grade": {
+  "verdict": "drops the load",
+  "capture": 0.0,
+  "survival": 0.0,
+  "score": 0.0,
+  "actual_usd": 517285.0736121035,
+  "predicted_usd": 1231111.11,
+  "prediction_error_usd": 713826.0363878966,
+  "scenarios": [
+   {
+    "scenario": "January 2024",
+    "ok": false,
+    "value": 517285.0736121035,
+    "best_value": 279712.3317671829,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 250,
+     "energy_kwh": 250.0
+    },
+    "capture": 0.540731496105242,
+    "detail": {
+     "value": 517285.0736121035,
+     "unmet_kwh": 2491.611503098001,
+     "life_years": 21.412780382836345,
+     "efc_per_year": 110.01634141782378
+    }
+   },
+   {
+    "scenario": "Winter Storm Elliott week, Dec 2022",
+    "ok": false,
+    "value": 517285.0736121035,
+    "best_value": 279712.3317671828,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 250,
+     "energy_kwh": 250.0
+    },
+    "capture": 0.5407314961052417,
+    "detail": {
+     "value": 517285.0736121035,
+     "unmet_kwh": 1428.5714285714291,
+     "life_years": 22.904122427622134,
+     "efc_per_year": 91.77142857142859
+    }
+   },
+   {
+    "scenario": "Arctic blast, Feb 2023",
+    "ok": false,
+    "value": 517285.0736121035,
+    "best_value": 279712.3317671828,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 250,
+     "energy_kwh": 250.0
+    },
+    "capture": 0.5407314961052417,
+    "detail": {
+     "value": 517285.0736121035,
+     "unmet_kwh": 914.2857142857141,
+     "life_years": 21.662314102534786,
+     "efc_per_year": 106.7885714285714
+    }
+   },
+   {
+    "scenario": "Holiday rush: 1.5x sessions, Jan 2024",
+    "ok": false,
+    "value": 517285.0736121035,
+    "best_value": 311633.8220581028,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 250,
+     "energy_kwh": 250.0
+    },
+    "capture": 0.6024411643700117,
+    "detail": {
+     "value": 517285.0736121035,
+     "unmet_kwh": 4384.029102204161,
+     "life_years": 18.23021150635038,
+     "efc_per_year": 158.93384569168103
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": false,
+    "value": 511846.3355586231,
+    "best_value": 261404.52350308606,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 250,
+     "energy_kwh": 250.0
+    },
+    "capture": 0.5107089869419349,
+    "detail": {
+     "value": 511846.3355586231,
+     "unmet_kwh": 2491.611503098001,
+     "life_years": 21.412780382836345,
+     "efc_per_year": 110.01634141782378
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "LFP",
+  "power_kw": 250.0,
+  "energy_kwh": 1250.0,
+  "predicted_usd": 1231111.11,
+  "reason": "LFP's 250 kW power and 1250 kWh energy meet the 100 kW grid limit and 250 kW charging requirement, while its 6000 cycle life and 20-year calendar life make it suitable for 12-year operation."
+ }
+}

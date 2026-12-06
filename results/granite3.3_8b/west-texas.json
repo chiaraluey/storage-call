@@ -1,0 +1,157 @@
+{
+ "model": "granite3.3:8b",
+ "test": "west-texas",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: You are developing a 100 MW battery near Midland, Texas (ERCOT West hub), surrounded by solar and wind, so midday prices often go negative. Summers pass 40 C; the containers are air-conditioned but the HVAC saturates on the hottest days. It earns only from day-ahead arbitrage (perfect-foresight dispatch is computed for you). Choose chemistry and energy capacity (MWh) to maximize 20-year NPV at 7%, or \"none\". Use 2023 prices and weather as the typical year.\n\nData: HB_WEST day-ahead hourly prices, 2023: mean $56/MWh, median $23, max $4207, min $-10; 72 hours at or above $1,000; 183 hours below $0; average daily max-min spread $230/MWh (median $56).\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'] or \"none\",\n  \"power_mw\": number, \"energy_mwh\": number,\n  \"predicted_usd\": number (predicted 20-year NPV in US dollars),\n  \"reason\": \"one sentence\"}",
+ "reply": "{\n  \"chemistry\": \"LFP\",\n  \"power_mw\": 100,\n  \"energy_mwh\": 400,\n  \"predicted_usd\": 120000000,\n  \"reason\": \"LFP batteries offer a good balance of cost, efficiency, and cycle life for the given conditions, maximizing NPV at 7% over 20 years.\"\n}",
+ "seconds": 55.8,
+ "grade": {
+  "verdict": "pass",
+  "capture": 0.917,
+  "survival": 0.4,
+  "score": 0.6585,
+  "actual_usd": 70555295.46332274,
+  "predicted_usd": 120000000.0,
+  "prediction_error_usd": 49444704.536677256,
+  "scenarios": [
+   {
+    "scenario": "2023 prices",
+    "ok": true,
+    "value": 70555295.46332274,
+    "best_value": 76945269.18028669,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 600000
+    },
+    "capture": 0.9169543003093288,
+    "detail": {
+     "ok": true,
+     "value": 70555295.46332274,
+     "feasible": true,
+     "npv": 70555295.46332274,
+     "revenue_y1": 22323037.624524668,
+     "efc_per_year": 247.33714736451668,
+     "replacements": 1,
+     "life_years": 10.915420584097063
+    }
+   },
+   {
+    "scenario": "2024 prices",
+    "ok": false,
+    "value": -64912920.83004265,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -64912920.83004265,
+     "feasible": true,
+     "npv": -64912920.83004265,
+     "revenue_y1": 8072324.427402252,
+     "efc_per_year": 237.38620008268933,
+     "replacements": 1,
+     "life_years": 11.142529615846374
+    }
+   },
+   {
+    "scenario": "2022 prices",
+    "ok": false,
+    "value": -21172189.264167435,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -21172189.264167435,
+     "feasible": true,
+     "npv": -21172189.264167435,
+     "revenue_y1": 12951600.591648525,
+     "efc_per_year": 295.51552787215076,
+     "replacements": 1,
+     "life_years": 10.053839437259464
+    }
+   },
+   {
+    "scenario": "Equipment tariffs: capex +30%",
+    "ok": true,
+    "value": 30713959.1953415,
+    "best_value": 30713959.1953415,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 400000
+    },
+    "capture": 1.0,
+    "detail": {
+     "ok": true,
+     "value": 30713959.1953415,
+     "feasible": true,
+     "npv": 30713959.1953415,
+     "revenue_y1": 22323037.624524668,
+     "efc_per_year": 247.33714736451668,
+     "replacements": 1,
+     "life_years": 10.915420584097063
+    }
+   },
+   {
+    "scenario": "40% smaller daily spreads",
+    "ok": false,
+    "value": -13062432.029221797,
+    "best_value": 0.0,
+    "best_design": {
+     "chemistry": "none",
+     "power_kw": 0,
+     "energy_kwh": 0
+    },
+    "capture": 0.0,
+    "detail": {
+     "ok": false,
+     "value": -13062432.029221797,
+     "feasible": true,
+     "npv": -13062432.029221797,
+     "revenue_y1": 13308336.513434,
+     "efc_per_year": 167.5151011601915,
+     "replacements": 1,
+     "life_years": 12.76978790135228
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": true,
+    "value": 28512031.063026663,
+    "best_value": 28512031.063026663,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 100000,
+     "energy_kwh": 400000
+    },
+    "capture": 1.0,
+    "detail": {
+     "ok": true,
+     "value": 28512031.063026663,
+     "feasible": true,
+     "npv": 28512031.063026663,
+     "revenue_y1": 22323037.624524668,
+     "efc_per_year": 247.33714736451668,
+     "replacements": 1,
+     "life_years": 10.915420584097063
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "LFP",
+  "power_kw": 100000.0,
+  "energy_kwh": 400000.0,
+  "predicted_usd": 120000000.0,
+  "reason": "LFP batteries offer a good balance of cost, efficiency, and cycle life for the given conditions, maximizing NPV at 7% over 20 years."
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "model": "gemma3:4b",
+ "test": "datacenter-ups",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: A data center needs a battery UPS that carries 2,000 kW of IT load for 15 minutes until generators start. It sits on float almost all the time (a few discharges a year) in a 25 C battery room. Find the cheapest design (chemistry, kW, kWh) over 15 years at 7% that still delivers 2,000 kW for 15 minutes at end of life (80% capacity).\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'],\n  \"power_kw\": number, \"energy_kwh\": number,\n  \"predicted_usd\": number (predicted 15-year lifetime cost in US dollars (installed + O&M + replacements, discounted)),\n  \"reason\": \"one sentence\"}",
+ "reply": "```json\n{\n  \"chemistry\": \"LFP\",\n  \"power_kw\": 2000,\n  \"energy_kwh\": 3000,\n  \"predicted_usd\": 4500000,\n  \"reason\": \"LFP offers the lowest upfront cost and sufficient cycle life, combined with a reasonable round-trip efficiency, making it the most cost-effective solution for this float application over the 15-year timeframe.\"\n}\n```",
+ "seconds": 15.2,
+ "grade": {
+  "verdict": "pass",
+  "capture": 0.6965,
+  "survival": 0.75,
+  "score": 0.7232,
+  "actual_usd": 1382158.2801021829,
+  "predicted_usd": 4500000.0,
+  "prediction_error_usd": 3117841.719897817,
+  "scenarios": [
+   {
+    "scenario": "2,000 kW for 15 min, 25 C room",
+    "ok": true,
+    "value": 1382158.2801021829,
+    "best_value": 962609.0999931899,
+    "best_design": {
+     "chemistry": "NMC",
+     "power_kw": 2000,
+     "energy_kwh": 1000.0
+    },
+    "capture": 0.6964535927983764,
+    "detail": {
+     "ok": true,
+     "value": 1382158.2801021829,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 19.955654101995563,
+     "efc_per_year": 0.6666666666666666
+    }
+   },
+   {
+    "scenario": "Load grows to 2,500 kW",
+    "ok": false,
+    "value": 1382158.2801021829,
+    "best_value": 1203261.3749914872,
+    "best_design": {
+     "chemistry": "NMC",
+     "power_kw": 2500,
+     "energy_kwh": 1250.0
+    },
+    "capture": 0.8705669909979704,
+    "detail": {
+     "value": 1382158.2801021829,
+     "unmet_kwh": 125.0,
+     "life_years": 19.944598337950136,
+     "efc_per_year": 0.8333333333333334
+    }
+   },
+   {
+    "scenario": "Room raised to 32 C to save cooling",
+    "ok": true,
+    "value": 1538847.799408375,
+    "best_value": 989305.2748687144,
+    "best_design": {
+     "chemistry": "NMC",
+     "power_kw": 2000,
+     "energy_kwh": 1000.0
+    },
+    "capture": 0.642887019267963,
+    "detail": {
+     "ok": true,
+     "value": 1538847.799408375,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 12.29462584464605,
+     "efc_per_year": 0.6666666666666666
+    }
+   },
+   {
+    "scenario": "Generator start needs 30 min",
+    "ok": true,
+    "value": 1382158.2801021829,
+    "best_value": 1056148.6916380825,
+    "best_design": {
+     "chemistry": "NMC",
+     "power_kw": 2000,
+     "energy_kwh": 1332.5082659721375
+    },
+    "capture": 0.7641300615440378,
+    "detail": {
+     "ok": true,
+     "value": 1382158.2801021829,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 19.91150442477876,
+     "efc_per_year": 1.3333333333333333
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": true,
+    "value": 1343817.3915181237,
+    "best_value": 903046.2679631728,
+    "best_design": {
+     "chemistry": "NMC",
+     "power_kw": 2000,
+     "energy_kwh": 1000.0
+    },
+    "capture": 0.6720007299079472,
+    "detail": {
+     "ok": true,
+     "value": 1343817.3915181237,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 19.955654101995563,
+     "efc_per_year": 0.6666666666666666
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "LFP",
+  "power_kw": 2000.0,
+  "energy_kwh": 3000.0,
+  "predicted_usd": 4500000.0,
+  "reason": "LFP offers the lowest upfront cost and sufficient cycle life, combined with a reasonable round-trip efficiency, making it the most cost-effective solution for this float application over the 15-year timeframe."
+ }
+}

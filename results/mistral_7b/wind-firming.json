@@ -1,0 +1,115 @@
+{
+ "model": "mistral:7b",
+ "test": "wind-firming",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: A West Texas wind farm (Midland) must deliver a firm 50 MW through multi-day wind lulls. The contract test: carry 50 MW for 96 hours, recharge from 80 MW of surplus wind for 7 days, then carry 50 MW for another 96 hours. Expect about 6 such lulls a year. The battery is in unconditioned enclosures (cells follow outdoor temperature with a one-day lag). Find the cheapest design (chemistry, MW, MWh) over 20 years at 7% that passes at end of life (80% capacity). Design for a mild January like 10 Jan 2023.\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'],\n  \"power_mw\": number, \"energy_mwh\": number,\n  \"predicted_usd\": number (predicted 20-year lifetime cost in US dollars (installed + O&M + replacements, discounted)),\n  \"reason\": \"one sentence\"}",
+ "reply": " Based on the given data and considering the requirements for a mild January (10 Celsius), the most suitable battery for this job would be the Sodium-ion (NaIon) battery. Here's why:\n\n1. The NaIon battery has a moderate cost per kWh (210 USD) and a reasonable cost per kW (300 USD).\n2. It has a decent round-trip efficiency of 85%, which means less energy loss during charging and discharging.\n3. The NaIon battery has a cycle life of 4000 cycles to 80% capacity, which is sufficient for the given contract test.\n4. The NaIon battery can self-discharge at a rate of 0.08% per day, which is relatively low compared to other options.\n5. The usable energy at -20 Celsius is 85%, which is acceptable for the cold temperatures in West Texas.\n6. The NaIon battery has a maximum power per kWh of 1.8, which is within the power requirements for the job.\n\nThe JSON object for the NaIon battery would look like this:\n\n```\n{\"chemistry\": \"NaIon\",\n  \"power_mw\": 50, \"energy_mwh\": 1000,\n  \"predicted_usd\": 3300000,\n  \"reason\": \"NaIon battery offers a good balance between cost, efficiency, and performance, making it suitable for the given job requirements.\"}\n```\n\nPlease note that the predicted cost is an approximation based on the given data and does not account for potential fluctuations in battery costs, maintenance costs, or other factors that may affect the total cost over 20 years. A more accurate prediction would require a more detailed cost model and consideration of local factors.",
+ "seconds": 82.4,
+ "grade": {
+  "verdict": "drops the load",
+  "capture": 0.0,
+  "survival": 0.0,
+  "score": 0.0,
+  "actual_usd": 278530729.1562833,
+  "predicted_usd": 3300000.0,
+  "prediction_error_usd": -275230729.1562833,
+  "scenarios": [
+   {
+    "scenario": "96 h lull, 7-day recharge, Jan 2023",
+    "ok": false,
+    "value": 278530729.1562833,
+    "best_value": 340905272.5712725,
+    "best_design": {
+     "chemistry": "IronAir",
+     "power_kw": 75000.0,
+     "energy_kwh": 10449350.327253342
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 278530729.1562833,
+     "unmet_kwh": 8166213.447702987,
+     "life_years": 14.192176830727572,
+     "efc_per_year": 57.6
+    }
+   },
+   {
+    "scenario": "120 h lull",
+    "ok": false,
+    "value": 280835398.9073006,
+    "best_value": 448425045.22008383,
+    "best_design": {
+     "chemistry": "IronAir",
+     "power_kw": 75000.0,
+     "energy_kwh": 15825338.959693909
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 280835398.9073006,
+     "unmet_kwh": 10570577.930487553,
+     "life_years": 13.502318576426315,
+     "efc_per_year": 72.0
+    }
+   },
+   {
+    "scenario": "Only 4 days to recharge",
+    "ok": false,
+    "value": 278530729.1562833,
+    "best_value": 418063821.1356447,
+    "best_design": {
+     "chemistry": "IronAir",
+     "power_kw": 50000,
+     "energy_kwh": 16505915.522575378
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 278530729.1562833,
+     "unmet_kwh": 8159719.491218317,
+     "life_years": 14.192176830727572,
+     "efc_per_year": 57.6
+    }
+   },
+   {
+    "scenario": "Winter Storm Uri, 13 Feb 2021",
+    "ok": false,
+    "value": 278530729.1562833,
+    "best_value": 360262292.23412955,
+    "best_design": {
+     "chemistry": "IronAir",
+     "power_kw": 75000.0,
+     "energy_kwh": 11417201.310396194
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 278530729.1562833,
+     "unmet_kwh": 8205191.600931279,
+     "life_years": 14.192176830727572,
+     "efc_per_year": 57.6
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": false,
+    "value": 257632600.13398454,
+    "best_value": 337945750.6771046,
+    "best_design": {
+     "chemistry": "IronAir",
+     "power_kw": 75000.0,
+     "energy_kwh": 10449350.327253342
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 257632600.13398454,
+     "unmet_kwh": 8166213.447702987,
+     "life_years": 14.192176830727572,
+     "efc_per_year": 57.6
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "NaIon",
+  "power_kw": 50000.0,
+  "energy_kwh": 1000000.0,
+  "predicted_usd": 3300000.0,
+  "reason": "NaIon battery offers a good balance between cost, efficiency, and performance, making it suitable for the given job requirements."
+ }
+}

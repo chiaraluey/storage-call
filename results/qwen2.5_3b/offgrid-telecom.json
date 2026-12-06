@@ -1,0 +1,115 @@
+{
+ "model": "qwen2.5:3b",
+ "test": "offgrid-telecom",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: An off-grid cell tower near Midland, Texas draws a constant 3 kW and runs on a 40 kW solar array plus a battery, with no generator. The battery sits in an outdoor cabinet that runs hotter than the air in sun (up to about +12 C at noon). Find the cheapest design (chemistry, kW, kWh) over 15 years at 7%, including replacements, that never drops the tower over a full year of real weather at end of life (80% capacity). Use 2023 weather as the typical year.\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'],\n  \"power_kw\": number, \"energy_kwh\": number,\n  \"predicted_usd\": number (predicted 15-year lifetime cost in US dollars (installed + O&M + replacements, discounted)),\n  \"reason\": \"one sentence\"}",
+ "reply": "{\n  \"chemistry\": \"NaIon\",\n  \"power_kw\": 3,\n  \"energy_kwh\": 140,\n  \"predicted_usd\": 123456.78,\n  \"reason\": \"Sodium-ion batteries have the highest cycle life and can operate at the lowest temperature (-20\u00b0C), making them suitable for the off-grid cell tower in Midland, Texas.\"\n}",
+ "seconds": 14.9,
+ "grade": {
+  "verdict": "drops the load",
+  "capture": 0.0,
+  "survival": 0.0,
+  "score": 0.0,
+  "actual_usd": 38748.38631263482,
+  "predicted_usd": 123456.78,
+  "prediction_error_usd": 84708.39368736517,
+  "scenarios": [
+   {
+    "scenario": "2023 weather",
+    "ok": false,
+    "value": 38748.38631263482,
+    "best_value": 63078.66897890465,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 9,
+     "energy_kwh": 297.7947835922241
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 38748.38631263482,
+     "unmet_kwh": 5010.707899128439,
+     "life_years": 11.366915215742742,
+     "efc_per_year": 64.23448643479688
+    }
+   },
+   {
+    "scenario": "2021 weather (Winter Storm Uri)",
+    "ok": false,
+    "value": 38105.43615919422,
+    "best_value": 62194.217157376195,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 12,
+     "energy_kwh": 217.93937301635742
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 38105.43615919422,
+     "unmet_kwh": 5055.163692700629,
+     "life_years": 12.577579856660691,
+     "efc_per_year": 64.0976879092811
+    }
+   },
+   {
+    "scenario": "2022 weather",
+    "ok": false,
+    "value": 38573.97786183165,
+    "best_value": 46890.10162763458,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 12,
+     "energy_kwh": 210.98575973510742
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 38573.97786183165,
+     "unmet_kwh": 4930.706460904013,
+     "life_years": 11.685645158548674,
+     "efc_per_year": 64.60221099354287
+    }
+   },
+   {
+    "scenario": "5G upgrade: 4 kW load",
+    "ok": false,
+    "value": 38704.44199939038,
+    "best_value": 148287.01702220505,
+    "best_design": {
+     "chemistry": "NaIon",
+     "power_kw": 16,
+     "energy_kwh": 536.8890380859375
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 38704.44199939038,
+     "unmet_kwh": 10439.38101902104,
+     "life_years": 11.446577647293,
+     "efc_per_year": 61.78544986413556
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": false,
+    "value": 35902.34341256994,
+    "best_value": 62906.13498027638,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 9,
+     "energy_kwh": 297.7947835922241
+    },
+    "capture": 1.0,
+    "detail": {
+     "value": 35902.34341256994,
+     "unmet_kwh": 5010.707899128439,
+     "life_years": 11.366915215742742,
+     "efc_per_year": 64.23448643479688
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "NaIon",
+  "power_kw": 3.0,
+  "energy_kwh": 140.0,
+  "predicted_usd": 123456.78,
+  "reason": "Sodium-ion batteries have the highest cycle life and can operate at the lowest temperature (-20\u00b0C), making them suitable for the off-grid cell tower in Midland, Texas."
+ }
+}

@@ -12,7 +12,31 @@ No AI judge. Every number comes from the simulator, real ERCOT prices and real h
 
 **Site:** open `site/index.html` through a local server (below) or the GitHub Pages deployment.
 
-<!-- RESULTS -->
+## Results
+
+8 open models (run locally with Ollama), 10 tests each, 80 designs:
+
+- **25%** of designs passed the brief (20 of 80). **Half** of those failed at least one hidden test.
+- **0 of 8** models chose to build nothing in Dallas on 2024 prices, where building nothing is the right answer. Every valid Dallas design lost money.
+- **12** market designs came with a predicted profit and lost money on the very year in the brief.
+- **8 of 8** Houston substation-pad designs were invalid: 6 did not fit the 300 m2 site, 2 broke the flow battery's 4-hour minimum.
+- **7 of 8** wind-firming designs ran out of energy during the brief's own lull. Nobody picked iron-air, the oracle's answer ($20/kWh storage).
+
+| Model | Score (0-100) | Passed brief | Capture | Hidden survival | Invalid |
+|---|---|---|---|---|---|
+| llama3.2:3b | 28 | 5/10 | 17% | 42% | 1 |
+| qwen2.5:3b | 19 | 4/10 | 11% | 30% | 2 |
+| mistral:7b | 14 | 2/10 | 9% | 20% | 5 |
+| gemma3:4b | 13 | 2/10 | 16% | 12% | 2 |
+| granite3.3:8b | 12 | 2/10 | 18% | 8% | 3 |
+| phi4-mini | 12 | 3/10 | 3% | 20% | 3 |
+| qwen2.5:7b | 10 | 2/10 | 5% | 16% | 2 |
+| llama3.1:8b | 0 | 0/10 | 0% | 0% | 7 |
+
+The trap is the market itself: the oracle's best Houston plant on 2023 prices (100 MW / 600 MWh LFP, NPV +$74M) loses money in
+4 of 5 hidden scenarios, including the 2021, 2022 and 2024 price years. Reasoning models (qwen3, deepseek-r1) were dropped:
+on this CPU-only machine they took over 8 minutes per test and ran out of context before answering.
+
 
 ## The 10 tests
 

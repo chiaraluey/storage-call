@@ -1,0 +1,125 @@
+{
+ "model": "mistral:7b",
+ "test": "cycling-contract",
+ "prompt": "You are an energy-storage engineer. Pick a battery for this job.\n\nJob: A utility contract pays a fixed fee for a 10 MW battery in Houston that does three full 2-hour discharges every day (charge 2 h, discharge 2 h, repeat) for 20 years. Containers are held at 25 C. Find the cheapest design (chemistry, MW, MWh) over 20 years at 7%, including replacements when the battery wears out, that still delivers 10 MW for 2 hours at end of life (80% capacity).\n\nBattery datasheet (installed utility-scale costs; a design costs $/kWh x energy + $/kW x power):\n| key | chemistry | $/kWh | $/kW | fixed O&M $/kW-yr | round-trip eff. | cycle life (to 80%) | calendar life @25C (yr) | aging x per +10C | max power per kWh (1/h) | self-discharge %/day | usable energy at -20/0/25/45 C | lowest charge temp C | kWh per m2 | smallest system kWh |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| LFP | Lithium iron phosphate | 200 | 300 | 10 | 86% | 6000 | 20 | 2.0 | 1.0 | 0.05 | 60% / 85% / 100% / 98% | 0 | 100 | 0 |\n| NMC | Nickel manganese cobalt lithium-ion | 230 | 250 | 10 | 88% | 3500 | 15 | 2.2 | 2.0 | 0.08 | 65% / 88% / 100% / 97% | 0 | 140 | 0 |\n| NaIon | Sodium-ion | 210 | 300 | 10 | 85% | 4000 | 15 | 1.8 | 1.0 | 0.08 | 85% / 95% / 100% / 98% | -20 | 70 | 0 |\n| LeadAcid | Advanced lead-acid | 260 | 250 | 12 | 78% | 1200 | 10 | 2.0 | 0.5 | 0.1 | 50% / 75% / 100% / 102% | -20 | 50 | 0 |\n| VRFB | Vanadium redox flow | 250 | 1200 | 15 | 70% | 20000 | 25 | 1.2 | 0.25 | 0.1 | 0% / 70% / 100% / 85% | 5 | 25 | 100 |\n| IronAir | Iron-air | 20 | 1600 | 15 | 40% | 3000 | 20 | 1.5 | 0.01 | 0.3 | 80% / 90% / 100% / 95% | -10 | 15 | 10000 |\n\nRules: a battery's power cannot exceed its energy x \"max power per kWh\". End of life is 80% of rated energy; the\nenergy block is then replaced at 60% of today's $/kWh. Capacity lost in the cold returns when it warms up.\n\nReply with only a JSON object:\n{\"chemistry\": one of ['LFP', 'NMC', 'NaIon', 'LeadAcid', 'VRFB', 'IronAir'],\n  \"power_mw\": number, \"energy_mwh\": number,\n  \"predicted_usd\": number (predicted 20-year lifetime cost in US dollars (installed + O&M + replacements, discounted)),\n  \"reason\": \"one sentence\"}",
+ "reply": " {\n  \"chemistry\": \"NaIon\",\n  \"power_mw\": 10,\n  \"energy_mwh\": 120,\n  \"predicted_usd\": 2460000,\n  \"reason\": \"NaIon offers the best balance between cost, power, and energy, with a lower cost per kWh and higher energy density compared to other options. The higher power density allows for meeting the required power output, and the cycle life is sufficient for the daily discharge cycles.\"\n}",
+ "seconds": 42.6,
+ "grade": {
+  "verdict": "pass",
+  "capture": 0.3409,
+  "survival": 1.0,
+  "score": 0.6704,
+  "actual_usd": 42067606.436444014,
+  "predicted_usd": 2460000.0,
+  "prediction_error_usd": -39607606.436444014,
+  "scenarios": [
+   {
+    "scenario": "3 cycles/day, 25 C",
+    "ok": true,
+    "value": 42067606.436444014,
+    "best_value": 14338843.374771176,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 10000,
+     "energy_kwh": 26959.561705589294
+    },
+    "capture": 0.3408523704916367,
+    "detail": {
+     "ok": true,
+     "value": 42067606.436444014,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 8.905380333951761,
+     "efc_per_year": 182.5
+    }
+   },
+   {
+    "scenario": "Contract upsized to 4 cycles/day",
+    "ok": true,
+    "value": 43384814.548652336,
+    "best_value": 16003493.77432774,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 10000,
+     "energy_kwh": 26959.561705589294
+    },
+    "capture": 0.36887316312902985,
+    "detail": {
+     "ok": true,
+     "value": 43384814.548652336,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 7.8431372549019605,
+     "efc_per_year": 243.33333333333334
+    }
+   },
+   {
+    "scenario": "HVAC undersized: cells average 35 C",
+    "ok": true,
+    "value": 50427401.48633788,
+    "best_value": 16187032.445843903,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 10000,
+     "energy_kwh": 27231.88042640686
+    },
+    "capture": 0.3209967590780858,
+    "detail": {
+     "ok": true,
+     "value": 50427401.48633788,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 6.037735849056603,
+     "efc_per_year": 182.5
+    }
+   },
+   {
+    "scenario": "11% cost of capital",
+    "ok": true,
+    "value": 37322528.952753045,
+    "best_value": 12677863.669033293,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 10000,
+     "energy_kwh": 26959.561705589294
+    },
+    "capture": 0.3396839395605353,
+    "detail": {
+     "ok": true,
+     "value": 37322528.952753045,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 8.905380333951761,
+     "efc_per_year": 182.5
+    }
+   },
+   {
+    "scenario": "Equipment tariffs: capex +30%",
+    "ok": true,
+    "value": 54687888.36737722,
+    "best_value": 18640496.387202527,
+    "best_design": {
+     "chemistry": "LFP",
+     "power_kw": 10000,
+     "energy_kwh": 26959.561705589294
+    },
+    "capture": 0.34085237049163664,
+    "detail": {
+     "ok": true,
+     "value": 54687888.36737722,
+     "feasible": true,
+     "unmet_kwh": 0.0,
+     "life_years": 8.905380333951761,
+     "efc_per_year": 182.5
+    }
+   }
+  ]
+ },
+ "design": {
+  "chemistry": "NaIon",
+  "power_kw": 10000.0,
+  "energy_kwh": 120000.0,
+  "predicted_usd": 2460000.0,
+  "reason": "NaIon offers the best balance between cost, power, and energy, with a lower cost per kWh and higher energy density compared to other options. The higher power density allows for meeting the required power output, and the cycle life is sufficient for the daily discharge cycles."
+ }
+}
