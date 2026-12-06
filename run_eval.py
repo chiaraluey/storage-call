@@ -18,15 +18,27 @@ from storagecall.suite import TESTS
 OUT = pathlib.Path(__file__).resolve().parent / "results"
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None     # never forward the API key to another origin
+
+
+_open = urllib.request.build_opener(_NoRedirect).open
+
+
+def is_local(base_url):
+    return urllib.parse.urlparse(base_url).hostname in ("localhost", "127.0.0.1")
+
+
 def ask(model, base_url, key, text, temperature):
     u = urllib.parse.urlparse(base_url)
-    if u.scheme != "https" and u.hostname not in ("localhost", "127.0.0.1"):
+    if u.scheme != "https" and not is_local(base_url):
         raise SystemExit("refusing to send an API key over plain http to a remote host")
     body = json.dumps({"model": model, "messages": [{"role": "user", "content": text}],
                        "temperature": temperature, "max_tokens": 4096}).encode()
     req = urllib.request.Request(base_url.rstrip("/") + "/chat/completions", body,
                                  {"Content-Type": "application/json", "Authorization": f"Bearer {key}"})
-    with urllib.request.urlopen(req, timeout=1800) as r:
+    with _open(req, timeout=1800) as r:
         return json.load(r)["choices"][0]["message"]["content"] or ""
 
 
@@ -49,7 +61,7 @@ def main():
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--tests", nargs="*")
     a = ap.parse_args()
-    key = os.environ.get("OPENAI_API_KEY", "ollama")
+    key = "ollama" if is_local(a.base_url) else os.environ.get("OPENAI_API_KEY", "")
     safe = re.sub(r"[^A-Za-z0-9._-]", "_", a.model)
     for t in TESTS:
         if a.tests and t.id not in a.tests:
