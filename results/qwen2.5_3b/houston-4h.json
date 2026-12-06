@@ -17,11 +17,11 @@
     "scenario": "2023 prices",
     "ok": false,
     "value": -50737808.2644951,
-    "best_value": 73644990.37766485,
+    "best_value": 75453571.43904068,
     "best_design": {
      "chemistry": "LFP",
      "power_kw": 100000,
-     "energy_kwh": 600000
+     "energy_kwh": 520000.0
     },
     "capture": 0.0,
     "detail": {
@@ -127,11 +127,11 @@
     "scenario": "11% cost of capital",
     "ok": false,
     "value": -94754902.39563416,
-    "best_value": 26561215.67407176,
+    "best_value": 27890112.618795227,
     "best_design": {
      "chemistry": "LFP",
      "power_kw": 100000,
-     "energy_kwh": 400000
+     "energy_kwh": 450000.0
     },
     "capture": 0.0,
     "detail": {

@@ -6,9 +6,9 @@
  "seconds": 12.5,
  "grade": {
   "verdict": "pass",
-  "capture": 0.2262,
+  "capture": 0.2422,
   "survival": 1.0,
-  "score": 0.6131,
+  "score": 0.6211,
   "actual_usd": 63392798.81037346,
   "predicted_usd": 12345678.0,
   "prediction_error_usd": -51047120.81037346,
@@ -17,13 +17,13 @@
     "scenario": "3 cycles/day, 25 C",
     "ok": true,
     "value": 63392798.81037346,
-    "best_value": 14338843.374771176,
+    "best_value": 15353536.360536538,
     "best_design": {
      "chemistry": "LFP",
-     "power_kw": 10000,
-     "energy_kwh": 26959.561705589294
+     "power_kw": 12500.0,
+     "energy_kwh": 26959.030330181122
     },
-    "capture": 0.2261904134831289,
+    "capture": 0.24219685277603042,
     "detail": {
      "ok": true,
      "value": 63392798.81037346,
@@ -37,13 +37,13 @@
     "scenario": "Contract upsized to 4 cycles/day",
     "ok": true,
     "value": 72262583.92184097,
-    "best_value": 16003493.77432774,
+    "best_value": 17018172.76749109,
     "best_design": {
      "chemistry": "LFP",
-     "power_kw": 10000,
-     "energy_kwh": 26959.561705589294
+     "power_kw": 12500.0,
+     "energy_kwh": 26959.03182029724
     },
-    "capture": 0.22146307128509382,
+    "capture": 0.23550462554588283,
     "detail": {
      "ok": true,
      "value": 72262583.92184097,
@@ -57,19 +57,19 @@
     "scenario": "HVAC undersized: cells average 35 C",
     "ok": true,
     "value": 90153882.51866852,
-    "best_value": 16187032.445843903,
+    "best_value": 17201690.629872657,
     "best_design": {
      "chemistry": "LFP",
-     "power_kw": 10000,
-     "energy_kwh": 27231.88042640686
+     "power_kw": 12500.0,
+     "energy_kwh": 27231.34383559227
     },
-    "capture": 0.17954892228287553,
+    "capture": 0.19080365869224364,
     "detail": {
      "ok": true,
      "value": 90153882.51866852,
      "feasible": true,
      "unmet_kwh": 0.0,
-     "life_years": 5.619480867005619,
+     "life_years": 5.6194808670056196,
      "efc_per_year": 109.5
     }
    },
@@ -77,13 +77,13 @@
     "scenario": "11% cost of capital",
     "ok": true,
     "value": 58806866.2031765,
-    "best_value": 12677863.669033293,
+    "best_value": 13626818.280831704,
     "best_design": {
      "chemistry": "LFP",
-     "power_kw": 10000,
-     "energy_kwh": 26959.561705589294
+     "power_kw": 12500.0,
+     "energy_kwh": 26959.030330181122
     },
-    "capture": 0.21558475204632632,
+    "capture": 0.23172155159146435,
     "detail": {
      "ok": true,
      "value": 58806866.2031765,
@@ -97,13 +97,13 @@
     "scenario": "Equipment tariffs: capex +30%",
     "ok": true,
     "value": 82410638.4534855,
-    "best_value": 18640496.387202527,
+    "best_value": 19959597.268697497,
     "best_design": {
      "chemistry": "LFP",
-     "power_kw": 10000,
-     "energy_kwh": 26959.561705589294
+     "power_kw": 12500.0,
+     "energy_kwh": 26959.030330181122
     },
-    "capture": 0.22619041348312888,
+    "capture": 0.24219685277603037,
     "detail": {
      "ok": true,
      "value": 82410638.4534855,

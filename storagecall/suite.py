@@ -67,27 +67,43 @@ class Market:
             return f"needs {d['energy_kwh'] / c['kwh_per_m2']:.0f} m2, site has {self.footprint_m2}"
         return None
 
+    def design(self, ch, h):
+        if self.footprint_m2:
+            e = self.footprint_m2 * ph.CHEM[ch]["kwh_per_m2"]
+            return {"chemistry": ch, "power_kw": e / h, "energy_kwh": e}
+        return {"chemistry": ch, "power_kw": self.power_mw * 1000, "energy_kwh": self.power_mw * 1000 * h}
+
     def candidates(self):
         yield {"chemistry": "none", "power_kw": 0, "energy_kwh": 0}
         for ch in CHEMS:
-            c = ph.CHEM[ch]
             for h in DURATIONS:
-                if h < 1 / c["max_c"] - 1e-9:
-                    continue
-                if self.footprint_m2:
-                    e = self.footprint_m2 * c["kwh_per_m2"]
-                    yield {"chemistry": ch, "power_kw": e / h, "energy_kwh": e}
-                else:
-                    yield {"chemistry": ch, "power_kw": self.power_mw * 1000, "energy_kwh": self.power_mw * 1000 * h}
+                if h >= 1 / ph.CHEM[ch]["max_c"] - 1e-9:
+                    yield self.design(ch, h)
 
     def oracle(self, s):
-        best = None
-        for d in self.candidates():
+        """Grid search over chemistry x duration, then a finer search around each chemistry's best duration."""
+        best, per_chem = None, {}
+        def consider(d, h=None):
+            nonlocal best
             if self.check(d):
-                continue
+                return
             r = self.evaluate(d, s)
             if best is None or r["value"] > best[1]["value"]:
                 best = (d, r)
+            ch = d["chemistry"]
+            if h is not None and (ch not in per_chem or r["value"] > per_chem[ch][1]):
+                per_chem[ch] = (h, r["value"])
+        consider({"chemistry": "none", "power_kw": 0, "energy_kwh": 0})
+        for ch in CHEMS:
+            for h in DURATIONS:
+                if h >= 1 / ph.CHEM[ch]["max_c"] - 1e-9:
+                    consider(self.design(ch, h), h)
+        for ch, (h, _) in sorted(per_chem.items(), key=lambda kv: -kv[1][1])[:2]:
+            i = DURATIONS.index(h)
+            lo = max(DURATIONS[max(i - 1, 0)], 1 / ph.CHEM[ch]["max_c"])
+            hi = DURATIONS[min(i + 1, len(DURATIONS) - 1)]
+            for x in np.linspace(lo, hi, 11)[1:-1]:
+                consider(self.design(ch, float(x)), float(x))
         return best
 
     def summary(self):
@@ -120,7 +136,7 @@ class Reliability:
         return {"ok": feasible, "value": cost, "feasible": feasible, "unmet_kwh": unmet,
                 "life_years": life, "efc_per_year": efc}
 
-    power_steps = [1, 1.5, 2, 3, 4, 6, 8, 12]   # oracle also tries oversizing power to recharge faster
+    power_steps = [1, 1.1, 1.25, 1.5, 1.75, 2, 2.5, 3, 4, 6, 8, 12]   # oracle also tries oversizing power to recharge faster
 
     def check(self, d):
         if d["chemistry"] == "none":
@@ -300,10 +316,12 @@ class CyclingContract(Reliability):
         return 10000
 
     def run(self, ch, p, e, s):
-        temp = np.full(4, float(s.get("cell", 25)))
-        unmet, out = ph.duty(ch, p, e, np.array([0, 0, 10000, 10000]),
-                             np.array([0, 0, 0, 0]), temp)
-        return unmet, temp, s["cycles"] * 365 * 20000 / e
+        n = s["cycles"]
+        load = np.tile([0, 0, 10000, 10000] * n + [0] * (24 - 4 * n), 2).astype(float)
+        charge = np.tile([1e9, 1e9, 0, 0] * n + [0] * (24 - 4 * n), 2).astype(float)   # capped at p
+        temp = np.full(len(load), float(s.get("cell", 25)))
+        unmet, out = ph.duty(ch, p, e, load, charge, temp)
+        return unmet, temp, n * 365 * 20000 / e
 
 
 class WindFirming(Reliability):

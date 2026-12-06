@@ -17,11 +17,11 @@
     "scenario": "2023 prices",
     "ok": false,
     "value": -50951026.60719447,
-    "best_value": 76945269.18028669,
+    "best_value": 78756058.40765207,
     "best_design": {
      "chemistry": "LFP",
      "power_kw": 100000,
-     "energy_kwh": 600000
+     "energy_kwh": 520000.0
     },
     "capture": 0.0,
     "detail": {
@@ -83,11 +83,11 @@
     "scenario": "Equipment tariffs: capex +30%",
     "ok": false,
     "value": -130672464.09993832,
-    "best_value": 30713959.1953415,
+    "best_value": 32523829.730586234,
     "best_design": {
      "chemistry": "LFP",
      "power_kw": 100000,
-     "energy_kwh": 400000
+     "energy_kwh": 420000.0
     },
     "capture": 0.0,
     "detail": {
@@ -127,11 +127,11 @@
     "scenario": "11% cost of capital",
     "ok": false,
     "value": -92056028.71332757,
-    "best_value": 28512031.063026663,
+    "best_value": 30564327.68909594,
     "best_design": {
      "chemistry": "LFP",
      "power_kw": 100000,
-     "energy_kwh": 400000
+     "energy_kwh": 450000.0
     },
     "capture": 0.0,
     "detail": {

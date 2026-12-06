@@ -17,11 +17,11 @@
     "scenario": "72 h outage, 16 Jan 2024",
     "ok": false,
     "value": 4146.474840306549,
-    "best_value": 40847.31342418159,
+    "best_value": 40791.82108768778,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.0,
-     "energy_kwh": 62.97472381591797
+     "power_kw": 1.25,
+     "energy_kwh": 62.42107033729553
     },
     "capture": 1.0,
     "detail": {
@@ -53,11 +53,11 @@
     "scenario": "Arctic blast, 3 Feb 2023",
     "ok": false,
     "value": 4146.474840306549,
-    "best_value": 30089.058981966627,
+    "best_value": 29994.051505416202,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.0,
-     "energy_kwh": 45.8981294631958
+     "power_kw": 1.25,
+     "energy_kwh": 45.28175354003906
     },
     "capture": 1.0,
     "detail": {
@@ -71,11 +71,11 @@
     "scenario": "4-day outage, 21 Jan 2022",
     "ok": false,
     "value": 4146.474840306549,
-    "best_value": 46197.48762284466,
+    "best_value": 46143.61964592295,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.5,
-     "energy_kwh": 70.53592300415039
+     "power_kw": 1.25,
+     "energy_kwh": 70.91598868370056
     },
     "capture": 1.0,
     "detail": {
@@ -89,11 +89,11 @@
     "scenario": "11% cost of capital",
     "ok": false,
     "value": 4031.452174554371,
-    "best_value": 40789.80209130551,
+    "best_value": 40719.931921592666,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.0,
-     "energy_kwh": 62.97472381591797
+     "power_kw": 1.25,
+     "energy_kwh": 62.42107033729553
     },
     "capture": 1.0,
     "detail": {

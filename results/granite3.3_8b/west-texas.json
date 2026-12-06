@@ -6,9 +6,9 @@
  "seconds": 55.8,
  "grade": {
   "verdict": "pass",
-  "capture": 0.917,
+  "capture": 0.8959,
   "survival": 0.4,
-  "score": 0.6585,
+  "score": 0.6479,
   "actual_usd": 70555295.46332274,
   "predicted_usd": 120000000.0,
   "prediction_error_usd": 49444704.536677256,
@@ -17,13 +17,13 @@
     "scenario": "2023 prices",
     "ok": true,
     "value": 70555295.46332274,
-    "best_value": 76945269.18028669,
+    "best_value": 78756058.40765207,
     "best_design": {
      "chemistry": "LFP",
      "power_kw": 100000,
-     "energy_kwh": 600000
+     "energy_kwh": 520000.0
     },
-    "capture": 0.9169543003093288,
+    "capture": 0.8958713385339696,
     "detail": {
      "ok": true,
      "value": 70555295.46332274,
@@ -83,13 +83,13 @@
     "scenario": "Equipment tariffs: capex +30%",
     "ok": true,
     "value": 30713959.1953415,
-    "best_value": 30713959.1953415,
+    "best_value": 32523829.730586234,
     "best_design": {
      "chemistry": "LFP",
      "power_kw": 100000,
-     "energy_kwh": 400000
+     "energy_kwh": 420000.0
     },
-    "capture": 1.0,
+    "capture": 0.9443524778527946,
     "detail": {
      "ok": true,
      "value": 30713959.1953415,
@@ -127,13 +127,13 @@
     "scenario": "11% cost of capital",
     "ok": true,
     "value": 28512031.063026663,
-    "best_value": 28512031.063026663,
+    "best_value": 30564327.68909594,
     "best_design": {
      "chemistry": "LFP",
      "power_kw": 100000,
-     "energy_kwh": 400000
+     "energy_kwh": 450000.0
     },
-    "capture": 1.0,
+    "capture": 0.9328532056407232,
     "detail": {
      "ok": true,
      "value": 28512031.063026663,

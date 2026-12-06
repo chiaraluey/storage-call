@@ -6,9 +6,9 @@
  "seconds": 21.3,
  "grade": {
   "verdict": "pass",
-  "capture": 0.9165,
+  "capture": 0.8946,
   "survival": 0.2,
-  "score": 0.5583,
+  "score": 0.5473,
   "actual_usd": 67498926.6885092,
   "predicted_usd": 185000000.0,
   "prediction_error_usd": 117501073.3114908,
@@ -17,13 +17,13 @@
     "scenario": "2023 prices",
     "ok": true,
     "value": 67498926.6885092,
-    "best_value": 73644990.37766485,
+    "best_value": 75453571.43904068,
     "best_design": {
      "chemistry": "LFP",
      "power_kw": 100000,
-     "energy_kwh": 600000
+     "energy_kwh": 520000.0
     },
-    "capture": 0.9165447146148363,
+    "capture": 0.8945756363970382,
     "detail": {
      "ok": true,
      "value": 67498926.6885092,
@@ -127,13 +127,13 @@
     "scenario": "11% cost of capital",
     "ok": true,
     "value": 26561215.67407176,
-    "best_value": 26561215.67407176,
+    "best_value": 27890112.618795227,
     "best_design": {
      "chemistry": "LFP",
      "power_kw": 100000,
-     "energy_kwh": 400000
+     "energy_kwh": 450000.0
     },
-    "capture": 1.0,
+    "capture": 0.9523523994726388,
     "detail": {
      "ok": true,
      "value": 26561215.67407176,

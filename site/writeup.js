@@ -23,7 +23,7 @@ Models rarely do the arithmetic: a 4-hour LFP battery at about $275/kWh installe
 $90-100/MWh, every day, just to pay back. In 2023 the median Houston day had a 4-hour spread of about $36/MWh, and only 88 days reached $90.</p>
 
 <h3>The trap is the market itself</h3>
-<p>The perfect answer to the Houston brief is a 100 MW / 600 MWh LFP plant planned on real 2023 prices. Replay the same plant on
+<p>The perfect answer to the Houston brief is a 100 MW / 520 MWh LFP plant planned on real 2023 prices. Replay the same plant on
 the other hidden scenarios and it loses money in <b>${hLose} of ${hs.length}</b>. 2021 had Winter Storm Uri; 2023 had the summer
 scarcity spikes; 2024 was flat. A battery earns almost all of its money on a handful of days, so a design tuned to one
 year is a bet on the weather. The best Dallas answer on 2024 prices is to build nothing.</p>

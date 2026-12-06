@@ -16,7 +16,7 @@ No AI judge. Every number comes from the simulator, real ERCOT prices and real h
 
 8 open models (run locally with Ollama), 10 tests each, 80 designs:
 
-- **25%** of designs passed the brief (20 of 80). **Half** of those failed at least one hidden test.
+- **25%** of designs passed the brief (20 of 80). **11** of those failed at least one hidden test.
 - **0 of 8** models chose to build nothing in Dallas on 2024 prices, where building nothing is the right answer. Every valid Dallas design lost money.
 - **12** market designs came with a predicted profit and lost money on the very year in the brief.
 - **8 of 8** Houston substation-pad designs were invalid: 6 did not fit the 300 m2 site, 2 broke the flow battery's 4-hour minimum.
@@ -24,16 +24,16 @@ No AI judge. Every number comes from the simulator, real ERCOT prices and real h
 
 | Model | Score (0-100) | Passed brief | Capture | Hidden survival | Invalid |
 |---|---|---|---|---|---|
-| llama3.2:3b | 28 | 5/10 | 17% | 42% | 1 |
+| llama3.2:3b | 27 | 5/10 | 17% | 39% | 1 |
 | qwen2.5:3b | 19 | 4/10 | 11% | 30% | 2 |
 | mistral:7b | 14 | 2/10 | 9% | 20% | 5 |
 | gemma3:4b | 13 | 2/10 | 16% | 12% | 2 |
 | granite3.3:8b | 12 | 2/10 | 18% | 8% | 3 |
 | phi4-mini | 12 | 3/10 | 3% | 20% | 3 |
-| qwen2.5:7b | 10 | 2/10 | 5% | 16% | 2 |
+| qwen2.5:7b | 9 | 2/10 | 5% | 16% | 2 |
 | llama3.1:8b | 0 | 0/10 | 0% | 0% | 7 |
 
-The trap is the market itself: the oracle's best Houston plant on 2023 prices (100 MW / 600 MWh LFP, NPV +$74M) loses money in
+The trap is the market itself: the oracle's best Houston plant on 2023 prices (100 MW / 520 MWh LFP, NPV +$75M) loses money in
 4 of 5 hidden scenarios, including the 2021, 2022 and 2024 price years. Reasoning models (qwen3, deepseek-r1) were dropped:
 on this CPU-only machine they took over 8 minutes per test and ran out of context before answering.
 
@@ -66,8 +66,9 @@ on this CPU-only machine they took over 8 minutes per test and ran out of contex
    - **Reliability tests:** an hourly (15-minute for the UPS) state-of-charge simulation at end of life (80% capacity)
      against real weather. Cold hides capacity, derates power and blocks charging below each chemistry's limit. Heat
      speeds calendar aging. The design passes only if it never drops the load; its score is discounted lifetime cost.
-3. **Oracle.** `scripts/oracle.py` finds the best design for every scenario: exhaustive search over chemistry and
-   duration for market tests, and bisection on energy for every chemistry and power level for reliability tests.
+3. **Oracle.** `scripts/oracle.py` searches for the best design in every scenario: a chemistry x duration grid plus a finer
+   duration search around the top two chemistries for market tests, and bisection on energy for every chemistry
+   over 12 power levels for reliability tests. It is a search, not a proof, so capture is capped at 100%.
 4. **Score.** `capture` is the share of the best achievable result on the brief (NPV share, or best cost / design
    cost). `survival` is the share of hidden scenarios the design still passes (market: NPV >= 0, building nothing
    counts as a pass; reliability: still serves every hour). `score = 0.5 x capture + 0.5 x survival` (survival counts
@@ -90,7 +91,7 @@ Re-fetch with `python scripts/fetch_data.py`.
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest -q tests                 # physics + grading tests
-.venv/bin/python scripts/oracle.py                  # recompute best answers (about 6 minutes)
+.venv/bin/python scripts/oracle.py                  # recompute best answers (about 11 minutes)
 .venv/bin/python run_eval.py --model qwen2.5:7b     # any Ollama model
 OPENAI_API_KEY=... .venv/bin/python run_eval.py --model <name> --base-url https://<provider>/v1
 .venv/bin/python scripts/export_site.py             # rebuild site/data.json

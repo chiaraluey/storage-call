@@ -71,3 +71,10 @@ def test_normalize_rejects_non_finite_sizes():
         grade.normalize(t, json.loads('{"chemistry": "LFP", "power_mw": 100, "energy_mwh": NaN}'))
     d = grade.normalize(t, json.loads('{"chemistry": "LFP", "power_mw": 100, "energy_mwh": 400, "predicted_usd": Infinity}'))
     assert d["predicted_usd"] is None
+
+
+def test_cycling_contract_must_recharge_between_cycles():
+    t = BY_ID["cycling-contract"]
+    lfp = lambda p: t.evaluate({"chemistry": "LFP", "power_kw": p, "energy_kwh": 27000}, t.nominal)["feasible"]
+    assert not lfp(10000)   # 2 h at 10 MW cannot refill a 2 h, 10 MW discharge after losses
+    assert lfp(12000)

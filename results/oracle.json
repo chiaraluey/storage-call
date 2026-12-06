@@ -5,9 +5,9 @@
    "design": {
     "chemistry": "LFP",
     "power_kw": 100000,
-    "energy_kwh": 600000
+    "energy_kwh": 520000.0
    },
-   "value": 73644990.37766485
+   "value": 75453571.43904068
   },
   {
    "scenario": "2024 prices (spreads collapse)",
@@ -50,9 +50,9 @@
    "design": {
     "chemistry": "LFP",
     "power_kw": 100000,
-    "energy_kwh": 400000
+    "energy_kwh": 450000.0
    },
-   "value": 26561215.67407176
+   "value": 27890112.618795227
   }
  ],
  "west-texas": [
@@ -61,9 +61,9 @@
    "design": {
     "chemistry": "LFP",
     "power_kw": 100000,
-    "energy_kwh": 600000
+    "energy_kwh": 520000.0
    },
-   "value": 76945269.18028669
+   "value": 78756058.40765207
   },
   {
    "scenario": "2024 prices",
@@ -88,9 +88,9 @@
    "design": {
     "chemistry": "LFP",
     "power_kw": 100000,
-    "energy_kwh": 400000
+    "energy_kwh": 420000.0
    },
-   "value": 30713959.1953415
+   "value": 32523829.730586234
   },
   {
    "scenario": "40% smaller daily spreads",
@@ -106,9 +106,9 @@
    "design": {
     "chemistry": "LFP",
     "power_kw": 100000,
-    "energy_kwh": 400000
+    "energy_kwh": 450000.0
    },
-   "value": 28512031.063026663
+   "value": 30564327.68909594
   }
  ],
  "dallas-2024": [
@@ -126,9 +126,9 @@
    "design": {
     "chemistry": "LFP",
     "power_kw": 100000,
-    "energy_kwh": 600000
+    "energy_kwh": 560000.0
    },
-   "value": 70822185.30110724
+   "value": 72753421.82042098
   },
   {
    "scenario": "2022 prices",
@@ -172,10 +172,10 @@
    "scenario": "2023 prices",
    "design": {
     "chemistry": "LFP",
-    "power_kw": 7500.0,
+    "power_kw": 8333.333333333334,
     "energy_kwh": 30000
    },
-   "value": 1123042.280331532
+   "value": 1190483.8155711794
   },
   {
    "scenario": "2024 prices",
@@ -228,10 +228,10 @@
    "scenario": "72 h outage, 16 Jan 2024",
    "design": {
     "chemistry": "NaIon",
-    "power_kw": 1.0,
-    "energy_kwh": 62.97472381591797
+    "power_kw": 1.25,
+    "energy_kwh": 62.42107033729553
    },
-   "value": 40847.31342418159
+   "value": 40791.82108768778
   },
   {
    "scenario": "Winter Storm Elliott, 23 Dec 2022",
@@ -246,28 +246,28 @@
    "scenario": "Arctic blast, 3 Feb 2023",
    "design": {
     "chemistry": "NaIon",
-    "power_kw": 1.0,
-    "energy_kwh": 45.8981294631958
+    "power_kw": 1.25,
+    "energy_kwh": 45.28175354003906
    },
-   "value": 30089.058981966627
+   "value": 29994.051505416202
   },
   {
    "scenario": "4-day outage, 21 Jan 2022",
    "design": {
     "chemistry": "NaIon",
-    "power_kw": 1.5,
-    "energy_kwh": 70.53592300415039
+    "power_kw": 1.25,
+    "energy_kwh": 70.91598868370056
    },
-   "value": 46197.48762284466
+   "value": 46143.61964592295
   },
   {
    "scenario": "11% cost of capital",
    "design": {
     "chemistry": "NaIon",
-    "power_kw": 1.0,
-    "energy_kwh": 62.97472381591797
+    "power_kw": 1.25,
+    "energy_kwh": 62.42107033729553
    },
-   "value": 40789.80209130551
+   "value": 40719.931921592666
   }
  ],
  "datacenter-ups": [
@@ -322,46 +322,46 @@
    "scenario": "3 cycles/day, 25 C",
    "design": {
     "chemistry": "LFP",
-    "power_kw": 10000,
-    "energy_kwh": 26959.561705589294
+    "power_kw": 12500.0,
+    "energy_kwh": 26959.030330181122
    },
-   "value": 14338843.374771176
+   "value": 15353536.360536538
   },
   {
    "scenario": "Contract upsized to 4 cycles/day",
    "design": {
     "chemistry": "LFP",
-    "power_kw": 10000,
-    "energy_kwh": 26959.561705589294
+    "power_kw": 12500.0,
+    "energy_kwh": 26959.03182029724
    },
-   "value": 16003493.77432774
+   "value": 17018172.76749109
   },
   {
    "scenario": "HVAC undersized: cells average 35 C",
    "design": {
     "chemistry": "LFP",
-    "power_kw": 10000,
-    "energy_kwh": 27231.88042640686
+    "power_kw": 12500.0,
+    "energy_kwh": 27231.34383559227
    },
-   "value": 16187032.445843903
+   "value": 17201690.629872657
   },
   {
    "scenario": "11% cost of capital",
    "design": {
     "chemistry": "LFP",
-    "power_kw": 10000,
-    "energy_kwh": 26959.561705589294
+    "power_kw": 12500.0,
+    "energy_kwh": 26959.030330181122
    },
-   "value": 12677863.669033293
+   "value": 13626818.280831704
   },
   {
    "scenario": "Equipment tariffs: capex +30%",
    "design": {
     "chemistry": "LFP",
-    "power_kw": 10000,
-    "energy_kwh": 26959.561705589294
+    "power_kw": 12500.0,
+    "energy_kwh": 26959.030330181122
    },
-   "value": 18640496.387202527
+   "value": 19959597.268697497
   }
  ],
  "wind-firming": [

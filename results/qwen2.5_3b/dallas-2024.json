@@ -39,13 +39,13 @@
     "scenario": "2023 prices",
     "ok": true,
     "value": 3369253.443901522,
-    "best_value": 70822185.30110724,
+    "best_value": 72753421.82042098,
     "best_design": {
      "chemistry": "LFP",
      "power_kw": 100000,
-     "energy_kwh": 600000
+     "energy_kwh": 560000.0
     },
-    "capture": 0.04757341826684423,
+    "capture": 0.0463105838817854,
     "detail": {
      "ok": true,
      "value": 3369253.443901522,

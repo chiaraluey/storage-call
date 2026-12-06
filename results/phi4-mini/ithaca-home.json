@@ -6,7 +6,7 @@
  "seconds": 12.8,
  "grade": {
   "verdict": "pass",
-  "capture": 0.0747,
+  "capture": 0.0746,
   "survival": 1.0,
   "score": 0.5373,
   "actual_usd": 547039.4245209197,
@@ -17,13 +17,13 @@
     "scenario": "72 h outage, 16 Jan 2024",
     "ok": true,
     "value": 547039.4245209197,
-    "best_value": 40847.31342418159,
+    "best_value": 40791.82108768778,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.0,
-     "energy_kwh": 62.97472381591797
+     "power_kw": 1.25,
+     "energy_kwh": 62.42107033729553
     },
-    "capture": 0.0746697798974076,
+    "capture": 0.07456833869590296,
     "detail": {
      "ok": true,
      "value": 547039.4245209197,
@@ -57,13 +57,13 @@
     "scenario": "Arctic blast, 3 Feb 2023",
     "ok": true,
     "value": 547039.4245209197,
-    "best_value": 30089.058981966627,
+    "best_value": 29994.051505416202,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.0,
-     "energy_kwh": 45.8981294631958
+     "power_kw": 1.25,
+     "energy_kwh": 45.28175354003906
     },
-    "capture": 0.05500345611894006,
+    "capture": 0.05482978037951117,
     "detail": {
      "ok": true,
      "value": 547039.4245209197,
@@ -77,13 +77,13 @@
     "scenario": "4-day outage, 21 Jan 2022",
     "ok": true,
     "value": 547039.4245209197,
-    "best_value": 46197.48762284466,
+    "best_value": 46143.61964592295,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.5,
-     "energy_kwh": 70.53592300415039
+     "power_kw": 1.25,
+     "energy_kwh": 70.91598868370056
     },
-    "capture": 0.08445001503009221,
+    "capture": 0.08435154319331575,
     "detail": {
      "ok": true,
      "value": 547039.4245209197,
@@ -97,13 +97,13 @@
     "scenario": "11% cost of capital",
     "ok": true,
     "value": 546694.3565236632,
-    "best_value": 40789.80209130551,
+    "best_value": 40719.931921592666,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.0,
-     "energy_kwh": 62.97472381591797
+     "power_kw": 1.25,
+     "energy_kwh": 62.42107033729553
     },
-    "capture": 0.07461171238474264,
+    "capture": 0.0744839075722746,
     "detail": {
      "ok": true,
      "value": 546694.3565236632,

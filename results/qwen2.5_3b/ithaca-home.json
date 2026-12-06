@@ -6,9 +6,9 @@
  "seconds": 11.7,
  "grade": {
   "verdict": "pass",
-  "capture": 0.6677,
+  "capture": 0.6668,
   "survival": 1.0,
-  "score": 0.8339,
+  "score": 0.8334,
   "actual_usd": 61173.23742015327,
   "predicted_usd": 12345.67,
   "prediction_error_usd": -48827.567420153275,
@@ -17,13 +17,13 @@
     "scenario": "72 h outage, 16 Jan 2024",
     "ok": true,
     "value": 61173.23742015327,
-    "best_value": 40847.31342418159,
+    "best_value": 40791.82108768778,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.0,
-     "energy_kwh": 62.97472381591797
+     "power_kw": 1.25,
+     "energy_kwh": 62.42107033729553
     },
-    "capture": 0.667731758965639,
+    "capture": 0.6668246247541099,
     "detail": {
      "ok": true,
      "value": 61173.23742015327,
@@ -57,13 +57,13 @@
     "scenario": "Arctic blast, 3 Feb 2023",
     "ok": true,
     "value": 61173.23742015327,
-    "best_value": 30089.058981966627,
+    "best_value": 29994.051505416202,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.0,
-     "energy_kwh": 45.8981294631958
+     "power_kw": 1.25,
+     "energy_kwh": 45.28175354003906
     },
-    "capture": 0.49186638227608187,
+    "capture": 0.49031329336731794,
     "detail": {
      "ok": true,
      "value": 61173.23742015327,
@@ -77,13 +77,13 @@
     "scenario": "4-day outage, 21 Jan 2022",
     "ok": true,
     "value": 61173.23742015327,
-    "best_value": 46197.48762284466,
+    "best_value": 46143.61964592295,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.5,
-     "energy_kwh": 70.53592300415039
+     "power_kw": 1.25,
+     "energy_kwh": 70.91598868370056
     },
-    "capture": 0.7551911517376239,
+    "capture": 0.7543105709609071,
     "detail": {
      "ok": true,
      "value": 61173.23742015327,
@@ -97,13 +97,13 @@
     "scenario": "11% cost of capital",
     "ok": true,
     "value": 61115.72608727719,
-    "best_value": 40789.80209130551,
+    "best_value": 40719.931921592666,
     "best_design": {
      "chemistry": "NaIon",
-     "power_kw": 1.0,
-     "energy_kwh": 62.97472381591797
+     "power_kw": 1.25,
+     "energy_kwh": 62.42107033729553
     },
-    "capture": 0.6674190867511751,
+    "capture": 0.6662758430365694,
     "detail": {
      "ok": true,
      "value": 61115.72608727719,
