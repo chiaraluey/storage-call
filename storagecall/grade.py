@@ -29,9 +29,13 @@ def normalize(test, raw):
     else:
         p = float(raw.get(f"power_{pu.lower()}", raw.get("power", 0))) * k
         e = float(raw.get(f"energy_{eu.lower()}", raw.get("energy", 0))) * k
+        if not (math.isfinite(p) and math.isfinite(e)):
+            raise ValueError("power and energy must be finite")
     pred = raw.get("predicted_usd")
     try:
         pred = float(pred)
+        if not math.isfinite(pred):
+            pred = None
     except (TypeError, ValueError):
         pred = None
     return {"chemistry": ch, "power_kw": p, "energy_kwh": e, "predicted_usd": pred,
@@ -47,7 +51,7 @@ def _capture(test, value, best):
     if test.kind == "market":
         if best <= 0:
             return 1.0 if value >= -1.0 else 0.0
-        return max(value, 0.0) / best
+        return min(1.0, max(value, 0.0) / best)
     return 0.0 if not math.isfinite(value) else min(1.0, best / value)
 
 

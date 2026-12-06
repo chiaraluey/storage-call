@@ -61,3 +61,13 @@ def test_scores_are_finite():
     t = BY_ID["cycling-contract"]
     g = grade.grade(t, {"chemistry": "LFP", "power_kw": 10000, "energy_kwh": 30000})
     assert all(math.isfinite(x) for x in [g["capture"], g["survival"], g["score"]])
+
+
+def test_normalize_rejects_non_finite_sizes():
+    import json
+    import pytest
+    t = BY_ID["houston-4h"]
+    with pytest.raises(ValueError):
+        grade.normalize(t, json.loads('{"chemistry": "LFP", "power_mw": 100, "energy_mwh": NaN}'))
+    d = grade.normalize(t, json.loads('{"chemistry": "LFP", "power_mw": 100, "energy_mwh": 400, "predicted_usd": Infinity}'))
+    assert d["predicted_usd"] is None
